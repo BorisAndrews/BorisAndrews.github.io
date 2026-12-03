@@ -1112,6 +1112,31 @@ table.pubs tr:has(.row-thumb), .cv > ul > li:has(.row-thumb) {
 }
 // A one-line row is shorter than its picture: keep the same 14px clear below as above.
 .cv > ul > li:has(.row-thumb) { min-height:56px; }
+// A venue map instead fills nearly the full height of its event's row and
+// fades out to the left beneath the text. The map's sea is the page cream, so
+// the fade is invisible except as land. It stops short of the row's edges and
+// softens there, leaving a cream gap so consecutive maps don't run together.
+// The venue dot sits at 68% across (object-position matches XPOS in
+// _options/maps/make_maps.py), so the fade must reach full strength by then.
+// The row isolates itself so the map, at z-index -1, sits under the row's
+// text but above the band behind it.
+$map-fade-x: linear-gradient(to right, transparent 15%, rgba(0, 0, 0, 0.12) 35%, rgba(0, 0, 0, 0.45) 52%, #000 65%);
+$map-fade-y: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+.cv > ul > li:has(.row-map) { isolation:isolate; padding-right:120px; }
+.row-thumb.row-map {
+  top:5px;
+  height:calc(100% - 10px);
+  width:250px;
+  border-radius:0;
+  box-shadow:none;
+  object-fit:cover;
+  object-position:68% 50%;
+  z-index:-1;
+  -webkit-mask-image:$map-fade-x, $map-fade-y;
+  -webkit-mask-composite:source-in;
+  mask-image:$map-fade-x, $map-fade-y;
+  mask-composite:intersect;
+}
 .band.cv .row-thumb { display:none; }
 .band.cv > ul > li:has(.row-thumb), .band.cv table.pubs tr:has(.row-thumb) { padding-right:0; }
 // Hovering a paper's arXiv or journal link shows the top of its first page
@@ -1121,7 +1146,12 @@ table.pubs tr:has(.row-thumb), .cv > ul > li:has(.row-thumb) {
 // blurred gradient behind the page, since a mask would clip a drop-shadow.
 // Touch screens can't hover, so there the preview stays hidden.
 $page-fade: #000 40%, rgba(0, 0, 0, 0.90) 50%, rgba(0, 0, 0, 0.67) 60%, rgba(0, 0, 0, 0.50) 66%, rgba(0, 0, 0, 0.33) 72%, rgba(0, 0, 0, 0.14) 80%, rgba(0, 0, 0, 0.04) 86%, transparent 92%;
-table.pubs td:has(> .page-preview), ul.pub-dates > li:has(> .page-preview) { position:relative; }
+ul.pub-dates > li:has(> .page-preview) { position:relative; }
+// In a card it hangs from the row, just right of the date column (10.5em), not
+// from the date cell: that cell also holds the row's picture, which is placed
+// against the row's right edge.
+table.pubs tr:has(.page-preview) { position:relative; }
+table.pubs .page-preview { left:calc(10.5em + 14px); top:8px; }
 // On a paper's own page the preview drops below the date line instead.
 ul.pub-dates .page-preview { left:0; top:calc(100% + 8px); white-space:normal; }
 .page-preview {
@@ -1185,6 +1215,18 @@ a:hover ~ .page-preview, a:focus-visible ~ .page-preview {
 @media (prefers-reduced-motion: reduce) { .page-preview, .page-preview::before, .page-preview::after, .page-preview img { transition:none; transform:none; } }
 @media screen and (max-width: 480px) {
   .row-thumb { width:44px; height:44px; }
-  table.pubs tr:has(.row-thumb), .cv > ul > li:has(.row-thumb) { padding-right:56px; }
-  .cv > ul > li:has(.row-thumb) { min-height:44px; }
+  .cv > ul > li:has(.row-thumb) { padding-right:56px; min-height:44px; }
+  .cv > ul > li:has(.row-map) { padding-right:64px; }
+  .row-thumb.row-map { width:160px; }
+  // In a publication card the picture (in the date cell) drops under the
+  // date, giving the title the full width.
+  // A spare last row takes the slack when the date and picture outrun the
+  // title and authors, so neither is stretched apart.
+  table.pubs tr:has(.row-thumb) {
+    padding-right:0;
+    grid-template-rows:auto auto 1fr;
+    grid-template-areas: "date title" "date authors" "date .";
+  }
+  table.pubs .row-thumb { position:static; display:block; width:56px; height:56px; margin-top:10px; }
+  table.pubs .page-preview { left:calc(7.5em + 14px); }
 }
