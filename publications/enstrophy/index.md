@@ -11,7 +11,7 @@ description: "A mixed finite element discretisation of the incompressible Navier
 - {% include collaborators/patrick/short.md %}
 {: .byline}
 
-- SEP.2026 ([arXiv](https://doi.org/10.48550/arXiv.2609.15520))
+- SEP.2026 ([arXiv](https://doi.org/10.48550/arXiv.2609.15520))<span class="page-preview"><img src="/assets/img/pages/enstrophy.webp" alt="" loading="lazy"></span>
 - In review
 {: .pub-dates}
 

@@ -13,7 +13,7 @@ description: "Two structure-preserving discretisations of a thermal Maxwell–St
 - {% include collaborators/maria/short.md %}
 {: .byline}
 
-- OCT.2026 ([arXiv](https://doi.org/10.48550/arXiv.2610.35157))
+- OCT.2026 ([arXiv](https://doi.org/10.48550/arXiv.2610.35157))<span class="page-preview"><img src="/assets/img/pages/stefan-maxwell.webp" alt="" loading="lazy"></span>
 - In review
 {: .pub-dates}
 

@@ -17,8 +17,8 @@ twitter:
 - Boris Andrews
 {: .byline}
 
-- NOV.2025 ([arXiv](https://doi.org/10.48550/arXiv.2501.11654))
-- APR.2026 ([SISC](https://doi.org/10.1137/25M1727540))
+- NOV.2025 ([arXiv](https://doi.org/10.48550/arXiv.2501.11654))<span class="page-preview"><img src="/assets/img/pages/parker.webp" alt="" loading="lazy"></span>
+- APR.2026 ([SISC](https://doi.org/10.1137/25M1727540))<span class="page-preview"><img src="/assets/img/pages/parker.webp" alt="" loading="lazy"></span>
 {: .pub-dates}
 
 {% include highlight-box.md %}

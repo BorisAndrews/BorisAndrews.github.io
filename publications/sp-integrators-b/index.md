@@ -15,8 +15,8 @@ twitter:
 - {% include collaborators/patrick/short.md %}
 {: .byline}
 
-- AUG.2026 ([arXiv](https://doi.org/10.48550/arXiv.2511.23266))
-- DEC.2026 ([CAMWA](https://doi.org/10.1016/j.camwa.2026.09.012))
+- AUG.2026 ([arXiv](https://doi.org/10.48550/arXiv.2511.23266))<span class="page-preview"><img src="/assets/img/pages/sp-integrators-b.webp" alt="" loading="lazy"></span>
+- DEC.2026 ([CAMWA](https://doi.org/10.1016/j.camwa.2026.09.012))<span class="page-preview"><img src="/assets/img/pages/sp-integrators-b.webp" alt="" loading="lazy"></span>
 {: .pub-dates}
 
 {% include highlight-box.md %}

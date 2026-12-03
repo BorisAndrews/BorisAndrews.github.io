@@ -10,8 +10,8 @@ description: "A general strategy, via auxiliary variables, for enforcing multipl
 - {% include collaborators/patrick/short.md %}
 {: .byline}
 
-- SEP.2025 ([arXiv](https://doi.org/10.48550/arXiv.2407.11904))
-- DEC.2025 ([SISC](https://doi.org/10.1137/25M1756673))
+- SEP.2025 ([arXiv](https://doi.org/10.48550/arXiv.2407.11904))<span class="page-preview"><img src="/assets/img/pages/sp-integrators-a.webp" alt="" loading="lazy"></span>
+- DEC.2025 ([SISC](https://doi.org/10.1137/25M1756673))<span class="page-preview"><img src="/assets/img/pages/sp-integrators-a.webp" alt="" loading="lazy"></span>
 {: .pub-dates}
 
 {% include highlight-box.md %}

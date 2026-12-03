@@ -11,7 +11,7 @@ description: "The first discretization of geometric curvature flows that preserv
 - {% include collaborators/patrick/short.md %}
 {: .byline}
 
-- MAY.2026 ([arXiv](https://doi.org/10.48550/arXiv.2605.20371))
+- MAY.2026 ([arXiv](https://doi.org/10.48550/arXiv.2605.20371))<span class="page-preview"><img src="/assets/img/pages/geometric-flows.webp" alt="" loading="lazy"></span>
 - In review
 {: .pub-dates}
 

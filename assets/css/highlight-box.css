@@ -37,6 +37,47 @@
     animation-play-state: running;
 }
 
+/* A banner with a photo (class with-photo): a square portrait filling the
+   banner's height at its left edge, the text beside it. The photo has a fixed
+   width and the banner a matching minimum height; the photo can't take its
+   width from the banner's height, which the text's wrapping depends on. On
+   phones the photo is a strip across the top. The box's rounded corners clip
+   the photo's outer corners. */
+.highlight-box.with-photo {
+    display: flex;
+    align-items: stretch;
+    min-height: 120px;
+    padding: 0;
+}
+
+/* The hover ring of other banners would frame the photo, so it is left off. */
+.highlight-box.with-photo:hover {
+    box-shadow: none;
+}
+
+.highlight-box.with-photo > div {
+    flex: 1;
+    align-self: center;
+    padding: 12px 20px;
+}
+
+.banner-photo {
+    flex: none;
+    width: 120px;
+    border-right: 1.5px solid #FBF6E5;
+    object-fit: cover;
+    object-position: 50% 30%;
+    display: block;
+}
+
+@media screen and (max-width: 600px) {
+    .highlight-box.with-photo { flex-direction: column; min-height: 0; }
+    /* A fixed shape, not a fixed height, so the same slice of the photo (hair
+       to chin) shows at every width. */
+    .banner-photo { width: 100%; height: auto; aspect-ratio: 9 / 4; object-position: 50% 36%; border-right: 0; border-bottom: 1.5px solid #FBF6E5; }
+    .highlight-box.with-photo > div { padding: 12px 18px 14px; }
+}
+
 @keyframes stripe-slide {
     to { transform: translateX(28.2843px); }
 }

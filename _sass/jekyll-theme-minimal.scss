@@ -11,6 +11,12 @@ BDA:
 Font specification, in order of preference dependent on availability.
 I've added JetBrains Mono before each of the default ones.
 */
+// No rubber-band bounce past either end of the page: it slid the sand side
+// panels away and showed the cream page colour beneath.
+html {
+  overscroll-behavior-y:none;
+}
+
 body {
   background-color: #FBF6E5;
   padding:50px;
@@ -1083,4 +1089,99 @@ ul.pub-dates {
     background-image:url("/assets/img/mesh-light.svg");
   }
   &.band-dark { background-image:url("/assets/img/mesh-dark.svg"); }
+}
+
+// ---- Row images ----
+// A small square picture at the right of a publication card, a research
+// interest or an upcoming event: a figure from the paper, an image from the
+// work, or a map of the venue (`<img class="row-thumb">` inside the row).
+// Not on the CV page, which stays text only.
+.row-thumb {
+  position:absolute;
+  right:0;
+  top:14px;
+  width:56px;
+  height:56px;
+  object-fit:cover;
+  border-radius:8px;
+  box-shadow:0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+table.pubs tr:has(.row-thumb), .cv > ul > li:has(.row-thumb) {
+  position:relative;
+  padding-right:76px;
+}
+.band.cv .row-thumb { display:none; }
+.band.cv > ul > li:has(.row-thumb), .band.cv table.pubs tr:has(.row-thumb) { padding-right:0; }
+// Hovering a paper's arXiv or journal link shows the top of its first page
+// beside the date column. The image fades to transparent at the bottom; behind
+// it, a backdrop blur (faded out a little later by the mask) keeps text
+// underneath from showing through, whatever the band's colour. The shadow is a
+// blurred gradient behind the page, since a mask would clip a drop-shadow.
+// Touch screens can't hover, so there the preview stays hidden.
+$page-fade: #000 40%, rgba(0, 0, 0, 0.90) 50%, rgba(0, 0, 0, 0.67) 60%, rgba(0, 0, 0, 0.50) 66%, rgba(0, 0, 0, 0.33) 72%, rgba(0, 0, 0, 0.14) 80%, rgba(0, 0, 0, 0.04) 86%, transparent 92%;
+table.pubs td:has(> .page-preview), ul.pub-dates > li:has(> .page-preview) { position:relative; }
+// On a paper's own page the preview drops below the date line instead.
+ul.pub-dates .page-preview { left:0; top:calc(100% + 8px); white-space:normal; }
+.page-preview {
+  position:absolute;
+  left:calc(100% + 14px);
+  top:-6px;
+  width:350px;
+  z-index:5;
+  visibility:hidden;
+  transform:translateY(4px);
+  transition:transform 0.15s ease, visibility 0.15s;
+  pointer-events:none;
+  // Fade the parts, never the box: an ancestor with opacity < 1 is a backdrop
+  // root, so the img's backdrop blur would see nothing behind it until the
+  // fade-in finished, and the blurred fade would pop in late.
+  &::before, &::after, img {
+    opacity:0;
+    transition:opacity 0.15s ease;
+  }
+  // $page-fade is the image's own alpha ramp (smoothstep from 40% to 92% of
+  // its height), so the shadow and outline fade exactly as the page does.
+  &::before, &::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:4px;
+    -webkit-mask-image:linear-gradient($page-fade);
+    mask-image:linear-gradient($page-fade);
+  }
+  &::before {
+    // a mask would clip the blur, so the shadow's own colour follows the fade
+    -webkit-mask-image:none;
+    mask-image:none;
+    background:linear-gradient(rgba(0, 0, 0, 0.160) 40%, rgba(0, 0, 0, 0.144) 50%, rgba(0, 0, 0, 0.107) 60%, rgba(0, 0, 0, 0.080) 66%, rgba(0, 0, 0, 0.053) 72%, rgba(0, 0, 0, 0.022) 80%, rgba(0, 0, 0, 0.006) 86%, rgba(0, 0, 0, 0.000) 92%);
+    filter:blur(8px);
+    transform:translateY(3px);
+  }
+  &::after {
+    z-index:1;
+    box-shadow:inset 0 0 0 0.5px rgba(0, 0, 0, 0.3);
+  }
+  img {
+    position:relative;
+    display:block;
+    width:100%;
+    max-width:none;
+    border-radius:4px;
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+    -webkit-mask-image:linear-gradient(#000 70%, transparent);
+    mask-image:linear-gradient(#000 70%, transparent);
+  }
+}
+a:hover ~ .page-preview, a:focus-visible ~ .page-preview {
+  visibility:visible;
+  transform:none;
+  &::before, &::after, img { opacity:1; }
+}
+.band.cv .page-preview { display:none; }
+@media (hover: none) { .page-preview { display:none; } }
+@media (prefers-reduced-motion: reduce) { .page-preview, .page-preview::before, .page-preview::after, .page-preview img { transition:none; transform:none; } }
+@media screen and (max-width: 480px) {
+  .row-thumb { width:44px; height:44px; }
+  table.pubs tr:has(.row-thumb), .cv > ul > li:has(.row-thumb) { padding-right:56px; }
 }

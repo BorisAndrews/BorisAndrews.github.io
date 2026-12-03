@@ -8,8 +8,9 @@ I'm Boris, and I'm a **postdoc (postdoctoral research associate)** in the [Numer
 My work generally focuses on **structure-preserving / compatible numerical methods** for **PDEs**.
 
 {% include highlight-box.md %}
-<div class="highlight-box" onclick="window.location.href='https://www.maths.ox.ac.uk/people/mark.alvaresperes';">
-    I'M EXCITED TO WELCOME <b>MARK&nbsp;ALVARES</b> AS MY FIRST PHD STUDENT! <br> KAIBO HU AND I WILL BE SUPERVISING HIS WORK ON TURBULENCE AND NAVIER–&#8288;STOKES REGULARITY
+<div class="highlight-box with-photo" onclick="window.location.href='https://www.maths.ox.ac.uk/people/mark.alvaresperes';">
+    <img class="banner-photo" src="{{ '/assets/img/collaborators/mark.jpg' | relative_url }}" alt="Mark Alvares">
+    <div>I'M EXCITED TO WELCOME <b>MARK&nbsp;ALVARES</b> AS MY FIRST PHD STUDENT! <br> KAIBO HU AND I WILL BE SUPERVISING HIS WORK ON TURBULENCE AND NAVIER–&#8288;STOKES REGULARITY</div>
 </div>
 
 <br>
@@ -83,17 +84,17 @@ In review
 - {: .up-other} **14.SEP–18.DEC** <code>&#124;</code> **NACHDIPLOM** <code>&#124;</code> Visiting {% include universities/eth.md %} as co-editor of the {% include conferences/2026/nachdiplom.md %} on Finite Element Tensor Calculus with {% include collaborators/kaibo/short.md %} (contributed volume in preparation for publication)
 
 ### 2027
-- {: .up-conference} **18–23.APR** <code>&#124;</code> **OBERWOLFACH** <code>&#124;</code> Planning to present at the {% include conferences/2027/oberwolfach.md %}, thanks to the kind invite of the organisers: {% include collaborators/elena/short.md %}, {% include collaborators/chris/short.md %}, {% include collaborators/sina/short.md %}, {% include collaborators/artur/short.md %} and {% include collaborators/ari/short.md %}
+- {: .up-conference} **18–23.APR** <code>&#124;</code> **OBERWOLFACH** <code>&#124;</code> Planning to present at the {% include conferences/2027/oberwolfach.md %}, thanks to the kind invite of the organisers: {% include collaborators/elena/short.md %}, {% include collaborators/chris/short.md %}, {% include collaborators/sina/short.md %}, {% include collaborators/artur/short.md %} and {% include collaborators/ari/short.md %} <img class="row-thumb" src="/assets/img/maps/oberwolfach.png" alt="Map: Oberwolfach">
 
 - {: .up-teaching} **APR–JUN** <code>&#124;</code> **TCC COURSE** <code>&#124;</code> Delivering a 16-hour graduate course on *[Mixed Finite Element Methods and Finite Element Complexes](https://www.maths.ox.ac.uk/groups/tcc/upcoming-courses-year)* at the {% include universities/tcc.md %}
 
-- {: .up-conference} **24–27.MAY** <code>&#124;</code> **FETC WORKSHOP** <code>&#124;</code> Co-organising the {% include conferences/2027/fetc.md %} at the {% include universities/oxford.md %}, alongside {% include collaborators/kaibo/short.md %}, {% include collaborators/jiajia/short.md %} and {% include collaborators/puchun/short.md %}
+- {: .up-conference} **24–27.MAY** <code>&#124;</code> **FETC WORKSHOP** <code>&#124;</code> Co-organising the {% include conferences/2027/fetc.md %} at the {% include universities/oxford.md %}, alongside {% include collaborators/kaibo/short.md %}, {% include collaborators/jiajia/short.md %} and {% include collaborators/puchun/short.md %} <img class="row-thumb" src="/assets/img/maps/oxford.png" alt="Map: Oxford">
 
-- {: .up-conference} **28–29.MAY** <code>&#124;</code> **EFEF** <code>&#124;</code> Planning to attend the {% include conferences/2027/fe_fair.md %}, held at the {% include universities/oxford.md %}
+- {: .up-conference} **28–29.MAY** <code>&#124;</code> **EFEF** <code>&#124;</code> Planning to attend the {% include conferences/2027/fe_fair.md %}, held at the {% include universities/oxford.md %} <img class="row-thumb" src="/assets/img/maps/oxford.png" alt="Map: Oxford">
 
-- {: .up-conference} **05–09.JUL** <code>&#124;</code> **ICOSAHOM** <code>&#124;</code> Planning to attend {% include conferences/2027/icosahom.md %} at the {% include universities/milan.md %}, where I would be speaking in the minisymposium on material robustness organised by {% include collaborators/charlie/short.md %} and {% include collaborators/umberto/short.md %}
+- {: .up-conference} **05–09.JUL** <code>&#124;</code> **ICOSAHOM** <code>&#124;</code> Planning to attend {% include conferences/2027/icosahom.md %} at the {% include universities/milan.md %}, where I would be speaking in the minisymposium on material robustness organised by {% include collaborators/charlie/short.md %} and {% include collaborators/umberto/short.md %} <img class="row-thumb" src="/assets/img/maps/milan.png" alt="Map: Milan">
 
-- {: .up-conference} **12–16.JUL** <code>&#124;</code> **ICIAM** <code>&#124;</code> Planning to attend {% include conferences/2027/iciam.md %} in The Hague, Netherlands, where I would be speaking in the minisymposium on numerical computation for plasma science organised by {% include collaborators/rj_zhao/short.md %}, {% include collaborators/boyu/short.md %} and {% include collaborators/ronan/short.md %}, on applications of my work on [magnetic relaxation](/publications/parker/) to finding plasma equilibria
+- {: .up-conference} **12–16.JUL** <code>&#124;</code> **ICIAM** <code>&#124;</code> Planning to attend {% include conferences/2027/iciam.md %} in The Hague, Netherlands, where I would be speaking in the minisymposium on numerical computation for plasma science organised by {% include collaborators/rj_zhao/short.md %}, {% include collaborators/boyu/short.md %} and {% include collaborators/ronan/short.md %}, on applications of my work on [magnetic relaxation](/publications/parker/) to finding plasma equilibria <img class="row-thumb" src="/assets/img/maps/the-hague.png" alt="Map: The Hague">
 
 </div>
 

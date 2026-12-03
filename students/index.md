@@ -14,7 +14,7 @@ description: "Boris Andrews's doctoral, master's and undergraduate students."
 <div class="collab-card" markdown="1">
 
 {% capture cosupervisor %}{% include collaborators/kaibo/short.md %}{% endcapture %}
-## {% include collaborators/mark/full.md date="NOV.2026–PRESENT" cosupervisor=cosupervisor project="Turbulence and Navier–Stokes regularity" %}
+## {% include collaborators/mark/full.md date="DEC.2026–PRESENT" cosupervisor=cosupervisor project="Turbulence and Navier–Stokes regularity" %}
 
 </div>
 

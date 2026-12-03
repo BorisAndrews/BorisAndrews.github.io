@@ -13,7 +13,7 @@ description: "Automated discontinuous Galerkin and continuous Petrov–Galerkin 
 - {% include collaborators/scott/short.md %}
 {: .byline}
 
-- JUN.2026 ([arXiv](https://doi.org/10.48550/arXiv.2606.27300))
+- JUN.2026 ([arXiv](https://doi.org/10.48550/arXiv.2606.27300))<span class="page-preview"><img src="/assets/img/pages/irksome-galerkin.webp" alt="" loading="lazy"></span>
 - In review
 {: .pub-dates}
 
