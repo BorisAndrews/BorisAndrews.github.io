@@ -177,7 +177,7 @@ This scheme can be viewed as a **special case of my previous work** with {% incl
       <div class="info">
         <h3 class="title">2027</h3>
         <p><ul>
-          <li>ICIAM, <em>The Hague, Netherlands</em></li>
+          <li data-date="2027-07-12">ICIAM, <em>The Hague, Netherlands</em></li>
         </ul></p>
       </div>
     </div>

@@ -122,6 +122,8 @@ A new student needs: a card under the right group on `students/index.md` with th
 
 **Talks timeline** (`assets/css/timeline.css`, bottom of each paper page), restyled Nov 2026:
 
+- **Talks still to come** carry their first day on the item, `<li data-date="2027-07-12">`. `assets/js/timeline.js` (loaded by `_includes/timeline.md`) marks an item upcoming while that date is today or later, and a year's card when all its items are: hollow bullet and fainter text, hollow year dot, dashed line. It switches by itself once the date passes, so give every future talk a `data-date`; past talks need none.
+
 - The `.card` used to have `max-width: 400px`, which made the zig-zag look cramped once the column widened to 720px. It now fills the column.
 - The line is 3px warm tan (`--line`); it used to be 5px grey. The dots are brown discs with a background-coloured gap ring and grow a little when a year is hovered. Years and list markers are heading brown.
 - Line width, colours and dot positions all derive from the custom properties on `.timeline`. Change `--w` there, not the offsets: the odd cards' `top`/`bottom` and the dots' `left`/`right` are computed from it so the half-loops meet exactly.
