@@ -1,6 +1,6 @@
 {% include collaborators/matin/short.md %}
 
-<div class="collab-photo"><img src="/assets/img/collaborators/matin.jpeg" alt="Matin Shams"></div>
+<div class="collab-photo"><a href="https://matinshams.me/" tabindex="-1"><img src="/assets/img/collaborators/matin.jpeg" alt="Matin Shams"></a></div>
 
 *{% include universities/oxford.md %}*
 {: .collab-affil}{% if include.date %}

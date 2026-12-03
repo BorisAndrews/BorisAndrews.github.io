@@ -113,8 +113,8 @@ In review
         <div class="caption"><a href="https://www.linkedin.com/in/oscar-benton-642393254"><b>Oscar Benton</b></a> <br> <em>MMSC student (2026)</em></div>
     </div>
     <div class="gallery-item">
-        <img src="{{ '/assets/img/collaborators/matin.jpeg' | relative_url }}" alt="Matin Shams">
-        <div class="caption"><b>Matin Shams</b> <br> <em>MMSC student (2025)</em></div>
+        <a href="https://matinshams.me/" tabindex="-1"><img src="{{ '/assets/img/collaborators/matin.jpeg' | relative_url }}" alt="Matin Shams"></a>
+        <div class="caption"><a href="https://matinshams.me/"><b>Matin Shams</b></a> <br> <em>MMSC student (2025)</em></div>
     </div>
     <div class="gallery-item">
         <a href="https://www.linkedin.com/in/sebastian-ohlig-4013ab212/" tabindex="-1"><img src="{{ '/assets/img/collaborators/sebastian.jpeg' | relative_url }}" alt="Sebastian Ohlig"></a>
