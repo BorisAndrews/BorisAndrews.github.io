@@ -175,6 +175,14 @@ This scheme can be viewed as a **special case of my previous work** with {% incl
   <div class="outer">
     <div class="card">
       <div class="info">
+        <h3 class="title">2027</h3>
+        <p><ul>
+          <li>ICIAM, <em>The Hague, Netherlands</em></li>
+        </ul></p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="info">
         <h3 class="title">2025</h3>
         <p><ul>
           <li>ECCOMAS MFET, <em>Aachen, Germany</em></li>

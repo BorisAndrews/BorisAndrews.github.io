@@ -93,7 +93,7 @@ In review
 
 - {: .up-conference} **05–09.JUL** <code>&#124;</code> **ICOSAHOM** <code>&#124;</code> Planning to attend {% include conferences/2027/icosahom.md %} at the {% include universities/milan.md %}, where I would be speaking in the minisymposium on material robustness organised by {% include collaborators/charlie/short.md %} and {% include collaborators/umberto/short.md %}
 
-- {: .up-conference} **12–16.JUL** <code>&#124;</code> **ICIAM** <code>&#124;</code> Planning to attend {% include conferences/2027/iciam.md %} in The Hague, Netherlands
+- {: .up-conference} **12–16.JUL** <code>&#124;</code> **ICIAM** <code>&#124;</code> Planning to attend {% include conferences/2027/iciam.md %} in The Hague, Netherlands, where I would be speaking in the minisymposium on numerical computation for plasma science organised by {% include collaborators/rj_zhao/short.md %}, {% include collaborators/boyu/short.md %} and {% include collaborators/ronan/short.md %}, on applications of my work on [magnetic relaxation](/publications/parker/) to finding plasma equilibria
 
 </div>
 
