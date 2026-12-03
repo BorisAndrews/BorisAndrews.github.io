@@ -1110,6 +1110,8 @@ table.pubs tr:has(.row-thumb), .cv > ul > li:has(.row-thumb) {
   position:relative;
   padding-right:76px;
 }
+// A one-line row is shorter than its picture: keep the same 14px clear below as above.
+.cv > ul > li:has(.row-thumb) { min-height:56px; }
 .band.cv .row-thumb { display:none; }
 .band.cv > ul > li:has(.row-thumb), .band.cv table.pubs tr:has(.row-thumb) { padding-right:0; }
 // Hovering a paper's arXiv or journal link shows the top of its first page
@@ -1184,4 +1186,5 @@ a:hover ~ .page-preview, a:focus-visible ~ .page-preview {
 @media screen and (max-width: 480px) {
   .row-thumb { width:44px; height:44px; }
   table.pubs tr:has(.row-thumb), .cv > ul > li:has(.row-thumb) { padding-right:56px; }
+  .cv > ul > li:has(.row-thumb) { min-height:44px; }
 }
