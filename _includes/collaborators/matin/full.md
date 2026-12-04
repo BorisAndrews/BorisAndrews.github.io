@@ -12,4 +12,5 @@
 </dl>{% endif %}
 
 - {: .pub-preprint} [Strongly enstrophy-stable integrators for the incompressible Navier–Stokes equations](/publications/enstrophy/)
+- {: .pub-draft} {% include publications/hints/onsager.md %}
 {: .collab-pubs}
