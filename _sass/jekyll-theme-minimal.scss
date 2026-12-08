@@ -951,10 +951,14 @@ section:has(> .band) {
   padding-left:0;
   padding-right:0;
   > :not(.cv), > .cv > :not(ul) { @include content-padding($pad); }
+  // The list is a container so that its rows' pictures can find where the
+  // text ends (--pad-r, the same padding in container units): see .row-fill.
+  > .cv > ul { container-type:inline-size; }
   > .cv > ul > li {
     padding-right:unquote("max(#{$pad}, calc(100% - #{$text-width + $pad}))");
     &:has(.row-fill) {
       padding-right:unquote("calc(max(#{$pad}, calc(100% - #{$text-width + $pad})) + #{$room})");
+      --pad-r:calc(max(#{$pad}, calc(100cqw - #{$text-width + $pad})) + #{$room});
     }
   }
   > .cv-upcoming > ul > li::before { left:$pad; }
@@ -1153,7 +1157,7 @@ table.pubs tr:has(.row-thumb), .cv > ul > li:has(.row-thumb) {
 // colour) and the research interests (on the dark band's colour), so the fade
 // is invisible except where there is something drawn. A map stops 5px short
 // of its row's top and bottom, with a hard edge (Boris chose it over a soft
-// one), so consecutive maps don't run together. The focal point (venue dot, knot, tetrahedron) sits at 68%
+// one), so consecutive maps don't run together. The focal point (host country, knot, tetrahedron) sits at 68%
 // across (object-position matches XPOS in _options/maps/make_maps.py and
 // _options/interests/make.py), so the fade must reach full strength by then.
 // The row isolates itself so the picture, at z-index -1, sits under the row's
@@ -1169,8 +1173,25 @@ $fill-fade-x: linear-gradient(to right, transparent 15%, rgba(0, 0, 0, 0.12) 35%
   object-fit:cover;
   object-position:68% 50%;
   z-index:-1;
-  -webkit-mask-image:$fill-fade-x;
-  mask-image:$fill-fade-x;
+  // A map's host country is exempt from the fade wherever it is clear of the
+  // text: its row sets --host to the country's alpha mask (<place>-host.png,
+  // same extent as the map), sized and placed like the picture. The mask is
+  // fade + (clear * host): the middle layer is opaque from where the text ends
+  // (100% less the row's right padding, --pad-r), so under the text the
+  // country fades like everything else.
+  $host-mask: var(--map-host, var(--host, linear-gradient(transparent, transparent)));
+  $text-end: calc(100% - var(--pad-r, 120px));
+  $clear: linear-gradient(to right, transparent $text-end, #000 calc(#{$text-end} + 24px));
+  -webkit-mask-image:$fill-fade-x, $clear, $host-mask;
+  mask-image:$fill-fade-x, $clear, $host-mask;
+  -webkit-mask-size:100% 100%, 100% 100%, cover;
+  mask-size:100% 100%, 100% 100%, cover;
+  -webkit-mask-position:0 0, 0 0, 68% 50%;
+  mask-position:0 0, 0 0, 68% 50%;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-composite:source-over, source-in, source-over;
+  mask-composite:add, intersect, add;
 }
 // The research interests fill the full height of their rows: the row's rule
 // is the separation (Boris).
@@ -1178,12 +1199,26 @@ $fill-fade-x: linear-gradient(to right, transparent 15%, rgba(0, 0, 0, 0.12) 35%
   top:0;
   height:100%;
 }
+// On a phone the picture box is portrait (about 160 x 230px) with the text
+// over its left half, so each map item swaps in a portrait map of its own,
+// framed for that box (<place>-phone.png through a <picture>, with its mask in
+// --host-phone). Its focal point sits at 75%: make_maps.py's LAYOUTS.
+@media screen and (max-width: 480px) {
+  .cv-upcoming .row-thumb.row-fill {
+    --map-host: var(--host-phone, var(--host, linear-gradient(transparent, transparent)));
+    object-position:75% 50%;
+    -webkit-mask-position:0 0, 0 0, 75% 50%;
+    mask-position:0 0, 0 0, 75% 50%;
+  }
+}
 // Where the page's sand shows beyond the band (wide windows: the grid is
 // 370px + 820px), a map's land fades into that sand towards the band's edge,
 // and the sea stays as it is (Boris). `lighten` does that: the land, host
 // country and borders are darker than the sand in every channel and the sea
 // lighter (make_maps.py colours). The overlay has the map's own extent and
-// sits above the picture but below the text.
+// sits above the picture but below the text. It spans the picture's whole box,
+// with the gradient in its last 80px, so the host-country mask (--host) lines
+// up with the picture and can be cut out of it: the host country stays put.
 @media screen and (min-width: 1191px) {
   .cv > ul:not(.cv-stack) > li:has(.row-fill)::after {
     content:"";
@@ -1191,11 +1226,22 @@ $fill-fade-x: linear-gradient(to right, transparent 15%, rgba(0, 0, 0, 0.12) 35%
     right:0;
     top:5px;
     height:calc(100% - 10px);
-    width:80px;
+    width:250px;
     z-index:-1;
     pointer-events:none;
-    background:linear-gradient(to right, rgba($side-ground, 0), $side-ground);
+    background:linear-gradient(to right, rgba($side-ground, 0) calc(100% - 80px), $side-ground);
     mix-blend-mode:lighten;
+    $host-mask: var(--host, linear-gradient(transparent, transparent));
+    -webkit-mask-image:linear-gradient(#000, #000), $host-mask;
+    mask-image:linear-gradient(#000, #000), $host-mask;
+    -webkit-mask-size:100% 100%, cover;
+    mask-size:100% 100%, cover;
+    -webkit-mask-position:0 0, 68% 50%;
+    mask-position:0 0, 68% 50%;
+    -webkit-mask-repeat:no-repeat;
+    mask-repeat:no-repeat;
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
   }
 }
 .band.cv .row-thumb { display:none; }
