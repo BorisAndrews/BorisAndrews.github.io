@@ -88,6 +88,8 @@ In review
 
 - {: .up-teaching} **APR–JUN** <code>&#124;</code> **TCC COURSE** <code>&#124;</code> Delivering a 16-hour graduate course on *[Mixed Finite Element Methods and Finite Element Complexes](https://www.maths.ox.ac.uk/groups/tcc/upcoming-courses-year)* at the {% include universities/tcc.md %}
 
+- {: .up-conference} **MAY** <code>&#124;</code> **IVANO-FRANKIVSK** <code>&#124;</code> Planning to take part in the {% include conferences/2027/ansde.md %}, organised by {% include collaborators/patrick/short.md %} and {% include collaborators/roman/short.md %} at the {% include universities/carpathian.md %} in Ivano-Frankivsk, Ukraine (hybrid)
+
 - {: .up-conference} **24–27.MAY** <code>&#124;</code> **FETC WORKSHOP** <code>&#124;</code> Co-organising the {% include conferences/2027/fetc.md %} at the {% include universities/oxford.md %}, alongside {% include collaborators/kaibo/short.md %}, {% include collaborators/jiajia/short.md %} and {% include collaborators/puchun/short.md %} <img class="row-thumb row-fill" src="/assets/img/maps/oxford.png" alt="Map: Oxford">
 
 - {: .up-conference} **05–09.JUL** <code>&#124;</code> **ICOSAHOM** <code>&#124;</code> Planning to attend {% include conferences/2027/icosahom.md %} at the {% include universities/milan.md %}, where I would be speaking in the minisymposium on material robustness organised by {% include collaborators/charlie/short.md %} and {% include collaborators/umberto/short.md %} <img class="row-thumb row-fill" src="/assets/img/maps/milan.png" alt="Map: Milan">
