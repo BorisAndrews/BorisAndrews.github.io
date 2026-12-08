@@ -940,6 +940,42 @@ section:has(> .band) {
   }
 }
 
+// Lists with pictures filling their rows (research interests, upcoming
+// conferences) run edge to edge across their band, rules and pictures alike
+// (Boris). The band drops its side padding and everything in it puts the same
+// padding back (content-padding gives the band's own right-hand formula,
+// measured across the full band), so the text stays put. Each row's left
+// padding is the band's plus its own date column; $room is the extra
+// clearance for a row's picture.
+@mixin row-fill-bleed($pad, $room) {
+  padding-left:0;
+  padding-right:0;
+  > :not(.cv), > .cv > :not(ul) { @include content-padding($pad); }
+  > .cv > ul > li {
+    padding-right:unquote("max(#{$pad}, calc(100% - #{$text-width + $pad}))");
+    &:has(.row-fill) {
+      padding-right:unquote("calc(max(#{$pad}, calc(100% - #{$text-width + $pad})) + #{$room})");
+    }
+  }
+  > .cv-upcoming > ul > li::before { left:$pad; }
+}
+.band:has(> .cv .row-fill) {
+  @include row-fill-bleed($page-pad, 120px);
+  > .cv > ul > li { padding-left:$page-pad + $cv-date + $cv-gap; }
+  > .cv > ul.cv-stack > li { padding-left:$page-pad; }
+  // A rule above the first research interest too, so its picture sits
+  // between rules like the others (Boris).
+  > .cv > ul.cv-stack > li:first-child { border-top:1px solid $light-rule; }
+}
+.band-dark:has(> .cv .row-fill) > .cv > ul.cv-stack > li:first-child { border-top-color:$band-rule; }
+@media screen and (max-width: 480px) {
+  .band:has(> .cv .row-fill) {
+    @include row-fill-bleed(15px, 64px);
+    > .cv > ul > li, > .cv > ul.cv-stack > li { padding-left:15px; }
+    > .cv-upcoming > ul > li { padding-left:15px + $up-shape-room; }
+  }
+}
+
 .band-dark {
   background:$band-ground;
   color:#AEB9BF;
@@ -1112,18 +1148,19 @@ table.pubs tr:has(.row-thumb), .cv > ul > li:has(.row-thumb) {
 }
 // A one-line row is shorter than its picture: keep the same 14px clear below as above.
 .cv > ul > li:has(.row-thumb) { min-height:56px; }
-// A venue map instead fills nearly the full height of its event's row and
-// fades out to the left beneath the text. The map's sea is the page cream, so
-// the fade is invisible except as land. It stops short of the row's edges and
-// softens there, leaving a cream gap so consecutive maps don't run together.
-// The venue dot sits at 68% across (object-position matches XPOS in
-// _options/maps/make_maps.py), so the fade must reach full strength by then.
-// The row isolates itself so the map, at z-index -1, sits under the row's
+// A picture with row-fill instead fills nearly the full height of its row and
+// fades out to the left beneath the text: venue maps (on cream, the page's own
+// colour) and the research interests (on the dark band's colour), so the fade
+// is invisible except where there is something drawn. A map stops 5px short
+// of its row's top and bottom, with a hard edge (Boris chose it over a soft
+// one), so consecutive maps don't run together. The focal point (venue dot, knot, tetrahedron) sits at 68%
+// across (object-position matches XPOS in _options/maps/make_maps.py and
+// _options/interests/make.py), so the fade must reach full strength by then.
+// The row isolates itself so the picture, at z-index -1, sits under the row's
 // text but above the band behind it.
-$map-fade-x: linear-gradient(to right, transparent 15%, rgba(0, 0, 0, 0.12) 35%, rgba(0, 0, 0, 0.45) 52%, #000 65%);
-$map-fade-y: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent);
-.cv > ul > li:has(.row-map) { isolation:isolate; padding-right:120px; }
-.row-thumb.row-map {
+$fill-fade-x: linear-gradient(to right, transparent 15%, rgba(0, 0, 0, 0.12) 35%, rgba(0, 0, 0, 0.45) 52%, #000 65%);
+.cv > ul > li:has(.row-fill) { isolation:isolate; padding-right:120px; }
+.row-thumb.row-fill {
   top:5px;
   height:calc(100% - 10px);
   width:250px;
@@ -1132,10 +1169,34 @@ $map-fade-y: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% -
   object-fit:cover;
   object-position:68% 50%;
   z-index:-1;
-  -webkit-mask-image:$map-fade-x, $map-fade-y;
-  -webkit-mask-composite:source-in;
-  mask-image:$map-fade-x, $map-fade-y;
-  mask-composite:intersect;
+  -webkit-mask-image:$fill-fade-x;
+  mask-image:$fill-fade-x;
+}
+// The research interests fill the full height of their rows: the row's rule
+// is the separation (Boris).
+.cv > ul.cv-stack > li .row-thumb.row-fill {
+  top:0;
+  height:100%;
+}
+// Where the page's sand shows beyond the band (wide windows: the grid is
+// 370px + 820px), a map's land fades into that sand towards the band's edge,
+// and the sea stays as it is (Boris). `lighten` does that: the land, host
+// country and borders are darker than the sand in every channel and the sea
+// lighter (make_maps.py colours). The overlay has the map's own extent and
+// sits above the picture but below the text.
+@media screen and (min-width: 1191px) {
+  .cv > ul:not(.cv-stack) > li:has(.row-fill)::after {
+    content:"";
+    position:absolute;
+    right:0;
+    top:5px;
+    height:calc(100% - 10px);
+    width:80px;
+    z-index:-1;
+    pointer-events:none;
+    background:linear-gradient(to right, rgba($side-ground, 0), $side-ground);
+    mix-blend-mode:lighten;
+  }
 }
 .band.cv .row-thumb { display:none; }
 .band.cv > ul > li:has(.row-thumb), .band.cv table.pubs tr:has(.row-thumb) { padding-right:0; }
@@ -1216,8 +1277,15 @@ a:hover ~ .page-preview, a:focus-visible ~ .page-preview {
 @media screen and (max-width: 480px) {
   .row-thumb { width:44px; height:44px; }
   .cv > ul > li:has(.row-thumb) { padding-right:56px; min-height:44px; }
-  .cv > ul > li:has(.row-map) { padding-right:64px; }
-  .row-thumb.row-map { width:160px; }
+  .cv > ul > li:has(.row-fill) { padding-right:64px; }
+  .row-thumb.row-fill { width:160px; }
+  // On a phone the text runs across the whole picture, and on the dark band
+  // the flow fields are bright: fade them further before the focal point.
+  .cv > ul.cv-stack > li .row-thumb.row-fill {
+    $fade-x: linear-gradient(to right, transparent 20%, rgba(0, 0, 0, 0.08) 42%, rgba(0, 0, 0, 0.4) 62%, #000 82%);
+    -webkit-mask-image:$fade-x;
+    mask-image:$fade-x;
+  }
   // In a publication card the picture (in the date cell) drops under the
   // date, giving the title the full width.
   // A spare last row takes the slack when the date and picture outrun the
