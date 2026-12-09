@@ -70,7 +70,9 @@ if [ "$ERRS" -gt 0 ]; then
     grep -A3 '^!' "$LOG" | head -30 | sed 's/^/    /'
 fi
 
-UNDEF="$(grep -E "(Reference|Citation) .* undefined" "$LOG" | sed -E "s/.*(Reference|Citation) [\`']([^']*)'.*/\1 \2/" | sort -u)"
+# TeX wraps log lines at 79 characters, and natbib's warning breaks before
+# "undefined", so rejoin wrapped lines before matching.
+UNDEF="$(awk 'length($0) == 79 { buf = buf $0; next } { print buf $0; buf = "" }' "$LOG" | grep -E "(Reference|Citation) .* undefined" | sed -E "s/.*(Reference|Citation) [\`']([^']*)'.*/\1 \2/" | sort -u)"
 echo "  undefined:  $(printf '%s' "$UNDEF" | grep -c . )"
 [ -n "$UNDEF" ] && printf '%s\n' "$UNDEF" | head -20 | sed 's/^/    /'
 
