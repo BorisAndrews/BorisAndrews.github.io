@@ -80,9 +80,6 @@ In review
 
 <div class="cv cv-upcoming" markdown="1">
 
-### 2026
-- {: .up-other} **14.SEP–18.DEC** <code>&#124;</code> **NACHDIPLOM** <code>&#124;</code> Visiting {% include universities/eth.md %} as co-editor of the {% include conferences/2026/nachdiplom.md %} on Finite Element Tensor Calculus with {% include collaborators/kaibo/short.md %} (contributed volume in preparation for publication)
-
 ### 2027
 - {: .up-conference style="--host: url(/assets/img/maps/oberwolfach-host.png); --host-phone: url(/assets/img/maps/oberwolfach-phone-host.png)"} **18–23.APR** <code>&#124;</code> **OBERWOLFACH** <code>&#124;</code> Planning to present at the {% include conferences/2027/oberwolfach.md %}, thanks to the kind invite of the organisers: {% include collaborators/elena/short.md %}, {% include collaborators/chris/short.md %}, {% include collaborators/sina/short.md %}, {% include collaborators/artur/short.md %} and {% include collaborators/ari/short.md %} <picture><source media="(max-width: 480px)" srcset="/assets/img/maps/oberwolfach-phone.png"><img class="row-thumb row-fill" src="/assets/img/maps/oberwolfach.png" alt="Map: Oberwolfach"></picture>
 
