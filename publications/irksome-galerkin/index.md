@@ -13,7 +13,7 @@ description: "Automated discontinuous Galerkin and continuous Petrov–Galerkin 
 - {% include collaborators/scott/short.md %}
 {: .byline}
 
-- JUN.2026 ([arXiv](https://doi.org/10.48550/arXiv.2606.27300))<span class="page-preview"><img src="/assets/img/pages/irksome-galerkin.webp" alt="" loading="lazy"></span>
+- DEC.2026 ([arXiv](https://doi.org/10.48550/arXiv.2606.27300))<span class="page-preview"><img src="/assets/img/pages/irksome-galerkin.webp" alt="" loading="lazy"></span>
 - In review
 {: .pub-dates}
 
@@ -22,14 +22,14 @@ description: "Automated discontinuous Galerkin and continuous Petrov–Galerkin 
     CHECK OUT ON ARXIV!
 </b></div>
 
-> *[...] we present automation in **Irksome** for both **discontinuous Galerkin** and **continuous Petrov–Galerkin** time stepping of semidiscrete variational problems. The implementation supports auxiliary variables, flexible temporal quadrature, and monolithic algebraic solvers, and it enables switching between Runge–Kutta and Galerkin-in-time formulations with **minimal changes to user code**. [...]*
+> *[...] we present automation in **Irksome** for both **discontinuous Galerkin** and **continuous Petrov–Galerkin** time stepping of semidiscrete variational problems. The implementation supports high-order discretizations, auxiliary variables for conservation/dissipation laws, flexible temporal quadrature, and monolithic algebraic solvers, and it enables switching between Runge–Kutta and Galerkin-in-time formulations with **minimal changes to user code**. [...]*
 
 {% include reveal-box.md %}
 <div class="reveal-box" onclick="var details = this.querySelector('.details'); details.style.display = (details.style.display === 'block') ? 'none' : 'block';">
     <b>FULL ABSTRACT</b>
     <div class="details">
         As the study of temporal and spatial discretization schemes continues to advance, recent work has focused on the use of Galerkin-in-time discretization schemes that enable broader structure-preservation than is known for Runge–Kutta integrators. While the promise of such discretizations is immense, their realization has, until now, generally relied on bespoke implementations that have limited their wider use. <br><br>
-        In this work, we present automation in Irksome for both discontinuous Galerkin and continuous Petrov–Galerkin time stepping of semidiscrete variational problems. The implementation supports auxiliary variables, flexible temporal quadrature, and monolithic algebraic solvers, and it enables switching between Runge–Kutta and Galerkin-in-time formulations with minimal changes to user code. Numerical examples illustrate accuracy, solver performance, and structure preservation across representative PDE systems.
+        In this work, we present automation in Irksome for both discontinuous Galerkin and continuous Petrov–Galerkin time stepping of semidiscrete variational problems. The implementation supports high-order discretizations, auxiliary variables for conservation/dissipation laws, flexible temporal quadrature, and monolithic algebraic solvers, and it enables switching between Runge–Kutta and Galerkin-in-time formulations with minimal changes to user code. Numerical examples illustrate accuracy, solver performance, and structure preservation across representative PDE systems.
     </div>
 </div>
 
