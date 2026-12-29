@@ -1,0 +1,1346 @@
+@import "fonts";
+@import "rouge-github";
+
+// Rules (table and list dividers, blockquote bars, hr) on light grounds: a warm
+// grey that sits with the beige palette. Neutral #e5e5e5 read as blue to Boris,
+// above all beside the warm lines of the mesh bands.
+$light-rule: #E4DDCD;
+
+/*
+BDA:
+Font specification, in order of preference dependent on availability.
+I've added JetBrains Mono before each of the default ones.
+*/
+// No rubber-band bounce past either end of the page: it slid the sand side
+// panels away and showed the cream page colour beneath.
+html {
+  overscroll-behavior-y:none;
+}
+
+body {
+  background-color: #FBF6E5;
+  padding:50px;
+  font: 14px/1.5 "JetBrains Mono", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color:#6C7A82;
+  font-weight:400;
+}
+
+/*
+BDA:
+Social icons.
+*/
+.social-icons {
+  font-size: 28px;
+  gap: 14px;
+  a {
+    color: #578ACC;
+    &:hover, &:focus {
+      color:#3736EF;
+    }
+  }
+}
+
+header nav {
+  margin: 15px 0;
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li { margin: 8px 0; }
+  a {
+    display: block;
+    padding: 8px 12px;
+    color: #FBF6E5;
+    font-weight: bold;
+    font-size: 13px;
+    text-align: center;
+    border-radius: 8px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition: box-shadow 0.15s ease;
+    // Stripes on an oversized layer that slides one period (20px across 135deg
+    // stripes = 20*sqrt(2) px horizontally) per cycle while hovered.
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -30px;
+      right: 0;
+      z-index: -1;
+      background: repeating-linear-gradient(135deg, #B3532A, #B3532A 10px, #9d4925 10px, #9d4925 20px);
+      animation: nav-stripe-slide 1.6s linear infinite paused;
+    }
+    &:hover, &:focus {
+      color: #FBF6E5;
+      font-weight: bold;
+      box-shadow: 0 0 0 1px #673018;
+      background-color: #673018;
+      &::before {
+        background: repeating-linear-gradient(135deg, #78381C, #78381C 10px, #673018 10px, #673018 20px);
+      }
+    }
+    &:hover::before { animation-play-state: running; }
+    // The current page's button (`aria-current`, set in the layout; paper
+    // pages count as PUBLICATIONS) wears the darker hover stripes at rest.
+    &[aria-current="page"] {
+      background-color: #673018;
+      &::before {
+        background: repeating-linear-gradient(135deg, #78381C, #78381C 10px, #673018 10px, #673018 20px);
+      }
+    }
+  }
+}
+
+@keyframes nav-stripe-slide {
+  to { transform: translateX(28.2843px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header nav a::before { animation: none; }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color:#B3532A;
+  margin:0 0 20px;
+}
+
+p, ul, ol, table, pre, dl {
+  margin:0 0 20px;
+}
+
+// Tables (publication cards, reading-group schedules) end in a rule, so the
+// next heading needs more room than it would after a paragraph.
+table {
+  margin-bottom:36px;
+}
+
+// Likewise the other blocks that end in a rule: CV entry lists and
+// collaborator cards.
+.cv > ul {
+  margin-bottom:36px;
+}
+.collab-card + h2, .collab-card + h3 {
+  margin-top:36px;
+}
+// The CV page's DOWNLOAD FULL PDF box, straight above EMPLOYMENT.
+.highlight-box + h2 {
+  margin-top:36px;
+}
+
+h1, h2, h3 {
+  line-height:1.1;
+}
+
+// A page title followed straight by its first section heading (publications,
+// notebooks) needs a clear gap; a subtitle kept with it (FETC) doesn't.
+h1 + h2:not(.band-keep) {
+  margin-top:40px;
+}
+
+h1 {
+  font-size:28px;
+}
+
+h2 {
+  color:#252A2C;
+}
+
+h3, h4, h5, h6 {
+  color:#485156;
+}
+
+a {
+  color:#578ACC;
+  text-decoration:none;
+}
+
+a:hover, a:focus {
+  color:#3736EF;
+  font-weight: bold;
+}
+
+a small {
+  font-size:11px;
+  color:#777;
+  margin-top:-0.3em;
+  display:block;
+}
+
+a:hover small {
+  color:#777;
+}
+
+.wrapper {
+  max-width:1060px;
+  margin:0 auto;
+}
+
+blockquote {
+  border-left:1px solid $light-rule;
+  margin:0;
+  padding:0 0 0 20px;
+  font-style:italic;
+}
+
+code, pre {
+  font-family: "JetBrains Mono", Monaco, Bitstream Vera Sans Mono, Lucida Console, Terminal, Consolas, Liberation Mono, DejaVu Sans Mono, Courier New, monospace;
+  color:#333;
+}
+
+pre {
+  padding:8px 15px;
+  background: #f8f8f8;
+  border-radius:5px;
+  border:1px solid $light-rule;
+  overflow-x: auto;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+}
+
+th, td {
+  text-align:left;
+  padding:5px 10px;
+  border-bottom:1px solid $light-rule;
+}
+
+dt {
+  color:#444;
+  font-weight:700;
+}
+
+th {
+  color:#444;
+}
+
+img {
+  max-width:100%;
+}
+
+// The sidebar portrait (a link home, like the name above it): corners rounded
+// like the nav buttons and gallery photos.
+header > .portrait img {
+  border-radius:8px;
+}
+
+kbd {
+  background-color: #fafbfc;
+  border: 1px solid #c6cbd1;
+  border-bottom-color: #959da5;
+  border-radius: 3px;
+  box-shadow: inset 0 -1px 0 #959da5;
+  color: #444d56;
+  display: inline-block;
+  font-size: 11px;
+  line-height: 10px;
+  padding: 3px 5px;
+  vertical-align: middle;
+}
+
+header {
+  width:270px;
+  float:left;
+  -webkit-font-smoothing:subpixel-antialiased;
+}
+
+ul.downloads {
+  list-style:none;
+  height:40px;
+  padding:0;
+  background: #f4f4f4;
+  border-radius:5px;
+  border:1px solid #e0e0e0;
+  width:270px;
+}
+
+.downloads li {
+  width:89px;
+  float:left;
+  border-right:1px solid #e0e0e0;
+  height:40px;
+}
+
+.downloads li:first-child a {
+  border-radius:5px 0 0 5px;
+}
+
+.downloads li:last-child a {
+  border-radius:0 5px 5px 0;
+}
+
+.downloads a {
+  line-height:1;
+  font-size:11px;
+  color:#676767;
+  display:block;
+  text-align:center;
+  padding-top:6px;
+  height:34px;
+}
+
+.downloads a:hover, .downloads a:focus {
+  color:#675C5C;
+  font-weight:bold;
+}
+
+.downloads ul a:active {
+  background-color:#f0f0f0;
+}
+
+strong {
+  color:#252A2C;
+  font-weight:700;
+}
+
+.downloads li + li + li {
+  border-right:none;
+  width:89px;
+}
+
+.downloads a strong {
+  font-size:14px;
+  display:block;
+  color:#252A2C;
+}
+
+section {
+  width:calc(100% - 320px);
+  max-width:720px;
+  float:right;
+  padding-bottom:50px;
+}
+
+/*
+BDA:
+Publication lists as cards: date in a narrow column on the left, title and
+co-authors stacked on the right. The lists carry `{: .pubs}` (two-column
+draft lists: `{: .pubs .pubs-thin}`).
+*/
+table.pubs {
+  thead {
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+  }
+  tr {
+    display:grid;
+    grid-template-columns: 10.5em 1fr;
+    grid-template-areas: "date title" "date authors";
+    column-gap:20px;
+    padding:14px 0;
+    border-bottom:1px solid $light-rule;
+  }
+  td {
+    border:0;
+    padding:0;
+  }
+  td:nth-child(1) {
+    grid-area:date;
+    // Each date and its venue share a line ("NOV.2025 (arXiv),"): the cell is
+    // "date <br> (venue), <br> date <br> (venue)", so drop every other break.
+    br:nth-of-type(odd) { display:none; }
+  }
+  td:nth-child(2) {
+    grid-area:title;
+    font-weight:bold;
+  }
+  td:nth-child(3) {
+    grid-area:authors;
+    font-size:13px;
+    margin-top:4px;
+    br { display:none; }
+  }
+  &.pubs-thin {
+    tr { grid-template-areas: "title" "authors"; grid-template-columns: 1fr; }
+    td:nth-child(1) { grid-area:title; font-size:inherit; font-weight:bold; }
+    td:nth-child(2) { grid-area:authors; font-size:13px; font-weight:normal; margin-top:4px; br { display:none; } }
+  }
+}
+
+// Group labels inside a publication list ("Upcoming", "In review"), written
+// as a line with `{: .pubs-group}`. Small capitals in the heading brown, close
+// to the cards they label, since the first card row brings its own padding.
+p.pubs-group {
+  margin:0 0 6px;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:#B3532A;
+}
+
+small {
+  font-size:11px;
+}
+
+hr {
+  border:0;
+  background:$light-rule;
+  height:1px;
+  margin:0 0 20px;
+}
+
+footer {
+  width:270px;
+  float:left;
+  position:fixed;
+  bottom:50px;
+  -webkit-font-smoothing:subpixel-antialiased;
+}
+
+@media print, screen and (max-width: 960px) {
+
+  div.wrapper {
+    width:auto;
+    margin:0;
+  }
+
+  header, section, footer {
+    float:none;
+    position:static;
+    width:auto;
+  }
+
+  header {
+    padding-right:320px;
+  }
+
+  section {
+    border:1px solid $light-rule;
+    border-width:1px 0;
+    padding:20px 0;
+    margin:0 0 20px;
+  }
+
+  header a small {
+    display:inline;
+  }
+
+  header ul {
+    position:absolute;
+    right:50px;
+    top:52px;
+  }
+
+  header nav ul {
+    position:static;
+  }
+}
+
+@media print, screen and (max-width: 720px) {
+  body {
+    word-wrap:break-word;
+  }
+
+  header {
+    padding:0;
+  }
+
+  header ul, header p.view {
+    position:static;
+  }
+
+  pre, code {
+    word-wrap:normal;
+  }
+}
+
+@media print, screen and (max-width: 480px) {
+  body {
+    padding:15px;
+  }
+
+  table.pubs tr {
+    grid-template-columns: 7.5em 1fr;
+    column-gap:12px;
+  }
+
+  .downloads {
+    width:99%;
+  }
+
+  .downloads li, .downloads li + li + li {
+    width:33%;
+  }
+}
+
+@media print {
+  body {
+    padding:0.4in;
+    font-size:12pt;
+    color:#444;
+  }
+}
+
+/*
+BDA:
+Collaborator cards (collaborators page, and the co-author sections of paper
+pages): photo on the left; name, affiliation and joint papers on the right.
+Each profile is `_includes/collaborators/<name>/full.md`, wrapped in a
+`<div class="collab-card" markdown="1">`.
+*/
+.collab-card {
+  display:grid;
+  grid-template-columns: 112px 1fr;
+  grid-template-rows: auto auto auto auto 1fr;
+  column-gap:22px;
+  align-items:start;
+  padding:18px 0;
+  border-bottom:1px solid $light-rule;
+  > h2, > h3 {
+    grid-column:2;
+    margin:0 0 2px;
+    font-size:16px;
+    line-height:1.3;
+  }
+  > .collab-photo {
+    grid-column:1;
+    grid-row:1 / span 5;
+    a { display:block; }
+    img {
+      display:block;
+      width:112px;
+      aspect-ratio:1 / 1;
+      object-fit:cover;
+      border-radius:8px;
+    }
+  }
+  > .collab-affil {
+    grid-column:2;
+    margin:0 0 8px;
+    font-size:13px;
+  }
+  // Students page: DATE / CO-SUPERVISOR / PROJECT, laid out like the CV
+  // page's sub-items (small grey label column, value beside it).
+  > .collab-details {
+    grid-column:2;
+    display:grid;
+    grid-template-columns:100px 1fr;  // $cv-label, defined further down
+    column-gap:8px;  // $cv-label-gap
+    row-gap:2px;
+    // Pulled up into the affiliation's 8px bottom margin, leaving 5.8px
+    // between the affiliation and DATE text boxes (measured): 2px more than
+    // name -> affiliation, which Boris found a touch tight at 3.8px.
+    margin:-4.7px 0 8px;
+    font-size:13px;
+    dt {
+      padding-top:2px;
+      font-size:11px;
+      font-weight:bold;
+      letter-spacing:0.04em;
+      text-transform:uppercase;
+      color:#888;
+    }
+    dd { margin:0; }
+  }
+  > .collab-pubs {
+    grid-column:2;
+    margin:0;
+    padding-left:18px;
+    font-size:13px;
+    li { margin:0 0 4px; }
+    li::marker { color:#B3532A; }
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .collab-card {
+    grid-template-columns: 76px 1fr;
+    column-gap:14px;
+    > .collab-photo img { width:76px; }
+  }
+}
+
+// ---- Upcoming events: bullet colour and shape by kind ----
+// Shapes are drawn rather than typed, so they come out the same size and
+// height in every font and browser: triangle, square, circle. Sizes are
+// balanced by eye (a triangle looks smaller than a square of the same box).
+$up-kinds: (
+  conference: (#B3532A, 10px, 9px, polygon(50% 0, 100% 100%, 0 100%), 0),
+  teaching:   (#578ACC, 7px, 7px, none, 1px),
+  other:      (#6B9A4E, 8px, 8px, none, 50%),
+);
+
+@mixin up-shape($spec) {
+  width:nth($spec, 2);
+  height:nth($spec, 3);
+  background:nth($spec, 1);
+  clip-path:nth($spec, 4);
+  border-radius:nth($spec, 5);
+}
+
+@each $kind, $spec in $up-kinds {
+  li.up-#{$kind} {
+    list-style:none;
+    position:relative;
+    &::before {
+      content:"";
+      position:absolute;
+      left:-18px;
+      top:calc(0.75em - #{nth($spec, 3)} / 2);  // centred on the first line (line-height 1.5)
+      @include up-shape($spec);
+    }
+  }
+  .up-legend .up-#{$kind}::before { @include up-shape($spec); }
+  // On the homepage the list uses the CV date column (.cv-upcoming), and the
+  // shape sits at the left of that column, level with the date.
+  .cv-upcoming li.up-#{$kind}::before {
+    left:0;
+    top:calc(14px + 0.75em - #{nth($spec, 3)} / 2);
+  }
+}
+
+// Collaborator cards mark each joint work by status with the same shapes:
+// published (incl. upcoming/accepted), preprint (online, in review), and in
+// preparation. Classes `pub-<kind>` on each list item, legend `.pub-legend`.
+$pub-kinds: (
+  published: map-get($up-kinds, other),
+  preprint:  map-get($up-kinds, teaching),
+  draft:     map-get($up-kinds, conference),
+);
+
+@each $kind, $spec in $pub-kinds {
+  li.pub-#{$kind} {
+    list-style:none;
+    position:relative;
+    &::before {
+      content:"";
+      position:absolute;
+      left:-18px;
+      top:calc(0.75em - #{nth($spec, 3)} / 2);
+      @include up-shape($spec);
+    }
+  }
+  .pub-legend .pub-#{$kind}::before { @include up-shape($spec); }
+}
+
+.up-legend, .pub-legend {
+  font-size:13px;
+  margin:-6px 0 12px;
+  span { white-space:nowrap; margin-right:14px; }
+  span::before {
+    content:"";
+    display:inline-block;
+    margin-right:6px;
+    vertical-align:0;
+  }
+}
+.pub-legend { margin:0 0 4px; }
+
+// ---- Reading group: collapsible sections ----
+details.rg-toggle {
+  margin:0 0 20px;
+  > summary {
+    list-style:none;
+    cursor:pointer;
+    margin:0 0 20px;
+    &::-webkit-details-marker { display:none; }
+    h2, h3 {
+      color:#578ACC;
+      margin:0 0 20px;
+    }
+    &:hover h2, &:hover h3 { color:#3736EF; }
+    .rg-hint { display:block; }
+  }
+  .rg-when-open { display:none; }
+  &[open] > summary {
+    .rg-when-open { display:inline; }
+    .rg-when-closed { display:none; }
+  }
+}
+
+
+// ---- CV page: dated entries laid out like the publication cards ----
+// Each entry is a list item "**DATE** <code>|</code> text", optionally with
+// sub-items "**LABEL** <code>|</code> text". The date is floated into the
+// item's left padding, so it forms a column without stretching the line next
+// to it, and the text wraps in its own column. The "|" is dropped, and
+// entries are divided by the same rule as the cards.
+$cv-date: 147px;  // 10.5em at 14px, as the cards' date column
+$cv-gap: 20px;
+$cv-label: 100px;
+$cv-label-gap: 8px;
+
+.cv {
+  > ul {
+    list-style:none;
+    padding:0;
+  }
+  > ul > li {
+    display:flow-root;
+    margin:0;
+    padding:14px 0 14px $cv-date + $cv-gap;
+    border-bottom:1px solid $light-rule;
+    > p { margin:0; }
+  }
+  > ul > li > strong:first-child,
+  > ul > li > p:first-child > strong:first-child {
+    float:left;
+    width:$cv-date;
+    margin-left:-($cv-date + $cv-gap);
+    font-weight:normal;
+  }
+  li strong:first-child + code { display:none; }
+
+  // Sub-items: a narrower label column inside the text column.
+  > ul > li ul {
+    list-style:none;
+    padding:0;
+    margin:6px 0 0;
+    font-size:13px;
+    > li {
+      display:flow-root;
+      margin:2px 0;
+      padding-left:$cv-label + $cv-label-gap;
+      > strong:first-child {
+        float:left;
+        width:$cv-label;
+        margin-left:-($cv-label + $cv-label-gap);
+        padding-top:2px;
+        font-size:11px;
+        letter-spacing:0.04em;
+        color:#888;
+      }
+    }
+  }
+
+  // Lists whose labels are too long for the date column (research
+  // interests): label on its own line above the text.
+  > ul.cv-stack > li {
+    padding-left:0;
+    > strong:first-child {
+      float:none;
+      display:block;
+      width:auto;
+      margin:0 0 4px;
+      font-weight:bold;
+    }
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .cv > ul > li {
+    padding-left:0;
+    > strong:first-child, > p:first-child > strong:first-child {
+      float:none;
+      display:block;
+      width:auto;
+      margin:0 0 4px;
+    }
+  }
+}
+
+// ---- Homepage: upcoming events in the CV layout ----
+// Date column as on the CV page, narrowed to leave room for the kind's shape
+// in front of it; the event name ("**NACHDIPLOM** |") becomes a title line.
+$up-shape-room: 18px;
+
+.cv-upcoming {
+  > ul > li > strong:first-child,
+  > ul > li > p:first-child > strong:first-child {
+    width:$cv-date - $up-shape-room;
+    margin-left:-($cv-date + $cv-gap - $up-shape-room);
+  }
+  li strong:first-child + code + strong {
+    display:block;
+    color:#222;
+  }
+  li strong:first-child + code + strong + code { display:none; }
+}
+
+@media screen and (max-width: 480px) {
+  .cv-upcoming > ul > li {
+    padding-left:$up-shape-room;
+    > strong:first-child, > p:first-child > strong:first-child { margin:0 0 4px; }
+  }
+}
+
+// ---- Homepage: other interests as a grid of tiles ----
+ul.interests {
+  list-style:none;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  column-gap:28px;
+  font-size:13px;
+  > li {
+    position:relative;
+    margin:0;
+    padding:12px 0 12px 34px;
+    border-bottom:1px solid $light-rule;
+  }
+  .interest-emoji {
+    position:absolute;
+    left:0;
+    top:11px;
+    font-size:20px;
+    line-height:1.2;
+  }
+  strong {
+    display:block;
+    color:#222;
+  }
+  code { display:none; }
+}
+
+@media screen and (max-width: 600px) {
+  ul.interests { grid-template-columns:1fr; }
+}
+
+// ---- Page frame: content column between sidebar-coloured margins ----
+// The sidebar is a full-height panel in a colour between the light and dark
+// bands, so that it reads as neither. The pair is centred in the window and
+// the same colour fills the margins, so the sand on the left (margin plus
+// panel) is always wider than on the right (margin alone). The column's text is
+// held to at most $text-width by the right padding (a percentage padding is
+// of the containing block's width), so that blocks centred with auto margins
+// stay centred on the text; this matters once the sidebar stacks on top.
+$page-pad: 50px;
+$text-width: 720px;
+$side-ground: #E9DDBF;
+
+@mixin content-padding($pad) {
+  padding-left:$pad;
+  padding-right:unquote("max(#{$pad}, calc(100% - #{$text-width + $pad}))");  // CSS max(), not Sass's
+}
+
+// Pages on `layout: blank` (the reading group) have no wrapper and keep the
+// plain padded body.
+body:has(> .wrapper) {
+  margin:0;
+  padding:0;
+}
+
+.wrapper {
+  max-width:none;
+  margin:0;
+  display:grid;
+  grid-template-columns:270px + 2 * $page-pad minmax(0, $text-width + 2 * $page-pad);
+  justify-content:center;
+  min-height:100vh;
+  background:$side-ground;
+}
+
+header {
+  float:none;
+  width:auto;
+  padding:$page-pad;
+  background:$side-ground;
+}
+
+// The sidebar stays in view on scrolling when it fits in the window
+// (`header.sticky`, set by assets/js/sidebar.js). It is only as tall as its
+// contents, so that it has room to move; the wrapper's sand fills below it.
+@media screen and (min-width: 961px) {
+  header { align-self:start; }
+  header.sticky { position:sticky; top:0; }
+}
+
+section {
+  float:none;
+  width:auto;
+  max-width:none;
+  background:#FBF6E5;
+  padding-block:$page-pad;
+  @include content-padding($page-pad);
+}
+
+@media screen and (max-width: 960px) {
+  .wrapper { display:block; }
+  header { padding:40px $page-pad; }
+  section {
+    border:0;
+    margin:0;
+    padding-block:40px;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  header { padding:32px $page-pad; }
+}
+
+// Below 960px the sidebar is a block above the content. It is laid out
+// compactly so that a phone's first screen reaches the page itself: a small
+// portrait beside the name and tagline, the links beneath, and the nav as a
+// two-column grid of buttons (with an odd number, HOME spans both columns).
+@media screen and (max-width: 960px) {
+  header {
+    display:grid;
+    grid-template-columns:150px minmax(0, 1fr);
+    column-gap:24px;
+    > * { grid-column:1 / -1; }
+    > h1 { grid-column:2; grid-row:1; align-self:end; margin:0 0 6px; }
+    > .portrait { grid-column:1; grid-row:1 / span 2; margin:0 0 20px; }
+    > .portrait img { display:block; }
+    > p:not(.view) { grid-column:2; grid-row:2; align-self:start; margin:0 0 20px; }
+    > p.view { margin:0 0 10px; }
+    > .social-icons { margin:4px 0 10px; }
+  }
+  header nav {
+    margin:14px 0 0;
+    ul { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    li { margin:0; }
+    li:first-child:nth-last-child(odd) { grid-column:1 / -1; }
+  }
+}
+
+@media screen and (max-width: 480px) {
+  header {
+    grid-template-columns:96px minmax(0, 1fr);
+    column-gap:16px;
+    > h1 { font-size:26px; }
+    > p:not(.view) { font-size:13px; }
+  }
+}
+
+@media screen and (max-width: 480px) {
+  header { padding:24px 15px; }
+  section {
+    padding-block:24px;
+    @include content-padding(15px);
+  }
+}
+
+// ---- Homepage: sections as alternating light and dark bands ----
+// `_layouts/home.html` wraps each section in `.band`. The section drops its
+// right padding so each band spans the content column; the band's own
+// padding then holds its contents to the text width.
+$band-ground: #252A2C;
+$band-rule: rgba(251, 246, 229, 0.14);
+
+@mixin band-padding($pad) {
+  margin:0 0 0 (-$pad);
+  padding-left:$pad;
+  padding-right:unquote("max(#{$pad}, calc(100% - #{$text-width}))");
+}
+
+section:has(> .band) {
+  padding-right:0;
+  padding-bottom:0;
+}
+
+.band {
+  padding-block:36px;
+  @include band-padding($page-pad);
+  &:first-child { padding-top:0; }
+  > :last-child, > :last-child > :last-child { margin-bottom:0; }
+}
+
+@media screen and (max-width: 480px) {
+  .band {
+    padding-block:28px;
+    @include band-padding(15px);
+  }
+}
+
+// Lists with pictures filling their rows (research interests, upcoming
+// conferences) run edge to edge across their band, rules and pictures alike
+// (Boris). The band drops its side padding and everything in it puts the same
+// padding back (content-padding gives the band's own right-hand formula,
+// measured across the full band), so the text stays put. Each row's left
+// padding is the band's plus its own date column; $room is the extra
+// clearance for a row's picture.
+@mixin row-fill-bleed($pad, $room) {
+  padding-left:0;
+  padding-right:0;
+  > :not(.cv), > .cv > :not(ul) { @include content-padding($pad); }
+  // The list is a container so that its rows' pictures can find where the
+  // text ends (--pad-r, the same padding in container units): see .row-fill.
+  > .cv > ul { container-type:inline-size; }
+  > .cv > ul > li {
+    padding-right:unquote("max(#{$pad}, calc(100% - #{$text-width + $pad}))");
+    &:has(.row-fill) {
+      padding-right:unquote("calc(max(#{$pad}, calc(100% - #{$text-width + $pad})) + #{$room})");
+      --pad-r:calc(max(#{$pad}, calc(100cqw - #{$text-width + $pad})) + #{$room});
+    }
+  }
+  > .cv-upcoming > ul > li::before { left:$pad; }
+}
+.band:has(> .cv .row-fill) {
+  @include row-fill-bleed($page-pad, 120px);
+  > .cv > ul > li { padding-left:$page-pad + $cv-date + $cv-gap; }
+  > .cv > ul.cv-stack > li { padding-left:$page-pad; }
+  // A rule above the first research interest too, so its picture sits
+  // between rules like the others (Boris).
+  > .cv > ul.cv-stack > li:first-child { border-top:1px solid $light-rule; }
+}
+.band-dark:has(> .cv .row-fill) > .cv > ul.cv-stack > li:first-child { border-top-color:$band-rule; }
+@media screen and (max-width: 480px) {
+  .band:has(> .cv .row-fill) {
+    @include row-fill-bleed(15px, 64px);
+    > .cv > ul > li, > .cv > ul.cv-stack > li { padding-left:15px; }
+    > .cv-upcoming > ul > li { padding-left:15px + $up-shape-room; }
+  }
+}
+
+.band-dark {
+  background:$band-ground;
+  color:#AEB9BF;
+
+  h1, p.pubs-group { color:#E0875C; }
+  h2 { color:#FBF6E5; }
+  h3 { color:#D9CCB0; }
+  strong, ul.interests strong { color:#FBF6E5; }
+  a { color:#8DB3E8; }
+  a:hover, a:focus { color:#C7DAF8; }
+  em { color:#C3CCD1; }
+
+  code { color:#C3CCD1; }
+  th { color:#FBF6E5; }
+  hr { background:$band-rule; }
+
+  // `.cv` can be the band itself (the CV page's `band_class: cv`) or inside it.
+  .cv > ul > li, &.cv > ul > li, ul.interests > li, table.pubs tr, th, td,
+  blockquote, .collab-card { border-color:$band-rule; }
+  .cv > ul > li ul > li > strong:first-child,
+  &.cv > ul > li ul > li > strong:first-child,
+  .collab-details dt { color:#8C989E; }
+
+  details.rg-toggle > summary {
+    h2, h3 { color:#8DB3E8; }
+    &:hover h2, &:hover h3 { color:#C7DAF8; }
+  }
+
+  // The timeline cuts a ring of background colour round each dot.
+  .timeline { --ground:#{$band-ground}; }
+
+  // A reveal box's hover state is the dark ground itself, so on a dark band
+  // it darkens to a slate a step lighter instead.
+  .reveal-box:hover {
+    box-shadow:0 0 0 1px #3D464B;
+    background-color:#3D464B;
+    &::before {
+      background:repeating-linear-gradient(135deg, #434D52, #434D52 10px, #3D464B 10px, #3D464B 20px);
+    }
+  }
+}
+
+// At the edges of a band the band's own padding and edge do the work of the
+// card's padding and rule (the collaborators page gives each card a band of
+// its own). Between cards sharing a band (CO-AUTHORS on paper pages) both stay.
+.band > .collab-card:first-child { padding-top:0; }
+
+// The collaborators page (`band_class: band-compact`): one card per band, so
+// thinner bands keep the list compact.
+.band-compact {
+  padding-block:20px;
+  &:first-child { padding-top:0; }
+}
+.band > .collab-card:last-child {
+  padding-bottom:0;
+  border-bottom:0;
+}
+// Group headings on the students page (DOCTORAL, MASTER'S, UNDERGRADUATE
+// STUDENTS) each open a band. The first shares its band with the page title,
+// so it needs room under the legend.
+.pub-legend + h2 { margin-top:36px; }
+
+// ---- Pages on `layout: blank` (reading group, FETC workshop) ----
+// No sidebar: the bands run the full width of the window, text included.
+body.blank-page {
+  margin:0;
+  padding:0;
+}
+
+// The "Back to home" link sits on a light strip of its own above the first
+// band, which starts dark and so needs its usual top padding back.
+section.blank { padding-top:28px; }
+section.blank > .band { padding-right:$page-pad; }
+section.blank > .back-home + .band { padding-top:36px; }
+
+.back-home { margin:0 0 28px; }
+
+@media screen and (max-width: 480px) {
+  section.blank > .band { padding-right:15px; }
+  section.blank { padding-top:20px; }
+  section.blank > .back-home + .band { padding-top:28px; }
+  .back-home { margin-bottom:20px; }
+}
+
+// ---- Paper pages: authors and dates under the title ----
+// Each is a list (`{: .byline}`, `{: .pub-dates}`) whose items are divided by
+// a light "|". The divider is drawn after every item but the last, inside the
+// item, which doesn't break: so when the list wraps, the divider stays at the
+// end of the line, after the name it follows, and a line never starts with
+// one (Boris wants the "|" kept at the end of a wrapped line).
+$byline-sep: 1.6em;
+
+@mixin divided-items($items) {
+  display:flex;
+  flex-wrap:wrap;
+  > #{$items} {
+    white-space:nowrap;
+    &:not(:last-child)::after {
+      content:"|";
+      display:inline-block;
+      width:$byline-sep;
+      text-align:center;
+      color:var(--divider, #CBB89A);
+    }
+  }
+}
+
+ul.byline, ul.pub-dates {
+  list-style:none;
+  padding:0;
+  @include divided-items(li);
+  > li { margin:0; }
+}
+
+// The co-authors in the publication cards, the same way: each row wraps every
+// author in `<span class="au">` (`_includes/publications/all/*.md`).
+table.pubs td:has(> .au) {
+  @include divided-items(".au");
+}
+
+// On a dark band the pale tan would stand out; a dark tan recedes the same way.
+.band-dark { --divider:#5E584C; }
+
+ul.byline {
+  margin-top:-4px;
+  margin-bottom:6px;
+  font-size:15px;
+  color:#252A2C;
+}
+
+ul.pub-dates {
+  margin-bottom:28px;
+  font-size:13px;
+  letter-spacing:0.02em;
+}
+
+// ---- Mesh bands ----
+// Every third band (`band-mesh`, from _includes/bands.html) carries a faint
+// perturbed triangular mesh, a shade off the band's own colour. The tile is
+// seamless (960 x 880) and fixed to the window, so the mesh holds still while
+// the text scrolls over it. Browsers that ignore `fixed` (iOS Safari) scroll it.
+.band-mesh {
+  background-repeat:repeat;
+  background-attachment:fixed;
+  background-size:960px 880px;
+  &.band-light {
+    background-image:url("/assets/img/mesh-light.svg");
+  }
+  &.band-dark { background-image:url("/assets/img/mesh-dark.svg"); }
+}
+
+// ---- Row images ----
+// A small square picture at the right of a publication card, a research
+// interest or an upcoming event: a figure from the paper, an image from the
+// work, or a map of the venue (`<img class="row-thumb">` inside the row).
+// Not on the CV page, which stays text only.
+.row-thumb {
+  position:absolute;
+  right:0;
+  top:14px;
+  width:56px;
+  height:56px;
+  object-fit:cover;
+  border-radius:8px;
+  box-shadow:0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+table.pubs tr:has(.row-thumb), .cv > ul > li:has(.row-thumb) {
+  position:relative;
+  padding-right:76px;
+}
+// A one-line row is shorter than its picture: keep the same 14px clear below as above.
+.cv > ul > li:has(.row-thumb) { min-height:56px; }
+// A picture with row-fill instead fills nearly the full height of its row and
+// fades out to the left beneath the text: venue maps (on cream, the page's own
+// colour) and the research interests (on the dark band's colour), so the fade
+// is invisible except where there is something drawn. A map stops 5px short
+// of its row's top and bottom, with a hard edge (Boris chose it over a soft
+// one), so consecutive maps don't run together. The focal point (host country, knot, tetrahedron) sits at 68%
+// across (object-position matches XPOS in _options/maps/make_maps.py and
+// _options/interests/make.py), so the fade must reach full strength by then.
+// The row isolates itself so the picture, at z-index -1, sits under the row's
+// text but above the band behind it.
+$fill-fade-x: linear-gradient(to right, transparent 15%, rgba(0, 0, 0, 0.12) 35%, rgba(0, 0, 0, 0.45) 52%, #000 65%);
+.cv > ul > li:has(.row-fill) { isolation:isolate; padding-right:120px; }
+.row-thumb.row-fill {
+  top:5px;
+  height:calc(100% - 10px);
+  width:250px;
+  border-radius:0;
+  box-shadow:none;
+  object-fit:cover;
+  object-position:68% 50%;
+  z-index:-1;
+  // A map's host country is exempt from the fade wherever it is clear of the
+  // text: its row sets --host to the country's alpha mask (<place>-host.png,
+  // same extent as the map), sized and placed like the picture. The mask is
+  // fade + (clear * host): the middle layer is opaque from where the text ends
+  // (100% less the row's right padding, --pad-r), so under the text the
+  // country fades like everything else.
+  $host-mask: var(--map-host, var(--host, linear-gradient(transparent, transparent)));
+  $text-end: calc(100% - var(--pad-r, 120px));
+  $clear: linear-gradient(to right, transparent $text-end, #000 calc(#{$text-end} + 24px));
+  -webkit-mask-image:$fill-fade-x, $clear, $host-mask;
+  mask-image:$fill-fade-x, $clear, $host-mask;
+  -webkit-mask-size:100% 100%, 100% 100%, cover;
+  mask-size:100% 100%, 100% 100%, cover;
+  -webkit-mask-position:0 0, 0 0, 68% 50%;
+  mask-position:0 0, 0 0, 68% 50%;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-composite:source-over, source-in, source-over;
+  mask-composite:add, intersect, add;
+}
+// The research interests fill the full height of their rows: the row's rule
+// is the separation (Boris).
+.cv > ul.cv-stack > li .row-thumb.row-fill {
+  top:0;
+  height:100%;
+}
+// On a phone the picture box is portrait (about 160 x 230px) with the text
+// over its left half, so each map item swaps in a portrait map of its own,
+// framed for that box (<place>-phone.png through a <picture>, with its mask in
+// --host-phone). Its focal point sits at 75%: make_maps.py's LAYOUTS.
+@media screen and (max-width: 480px) {
+  .cv-upcoming .row-thumb.row-fill {
+    --map-host: var(--host-phone, var(--host, linear-gradient(transparent, transparent)));
+    object-position:75% 50%;
+    -webkit-mask-position:0 0, 0 0, 75% 50%;
+    mask-position:0 0, 0 0, 75% 50%;
+  }
+}
+// Where the page's sand shows beyond the band (wide windows: the grid is
+// 370px + 820px), a map's land fades into that sand towards the band's edge,
+// and the sea stays as it is (Boris). `lighten` does that: the land, host
+// country and borders are darker than the sand in every channel and the sea
+// lighter (make_maps.py colours). The overlay has the map's own extent and
+// sits above the picture but below the text. It spans the picture's whole box,
+// with the gradient in its last 80px, so the host-country mask (--host) lines
+// up with the picture and can be cut out of it: the host country stays put.
+@media screen and (min-width: 1191px) {
+  .cv > ul:not(.cv-stack) > li:has(.row-fill)::after {
+    content:"";
+    position:absolute;
+    right:0;
+    top:5px;
+    height:calc(100% - 10px);
+    width:250px;
+    z-index:-1;
+    pointer-events:none;
+    background:linear-gradient(to right, rgba($side-ground, 0) calc(100% - 80px), $side-ground);
+    mix-blend-mode:lighten;
+    $host-mask: var(--host, linear-gradient(transparent, transparent));
+    -webkit-mask-image:linear-gradient(#000, #000), $host-mask;
+    mask-image:linear-gradient(#000, #000), $host-mask;
+    -webkit-mask-size:100% 100%, cover;
+    mask-size:100% 100%, cover;
+    -webkit-mask-position:0 0, 68% 50%;
+    mask-position:0 0, 68% 50%;
+    -webkit-mask-repeat:no-repeat;
+    mask-repeat:no-repeat;
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+  }
+}
+.band.cv .row-thumb { display:none; }
+.band.cv > ul > li:has(.row-thumb), .band.cv table.pubs tr:has(.row-thumb) { padding-right:0; }
+// Hovering a paper's arXiv or journal link shows the top of its first page
+// beside the date column. The image fades to transparent at the bottom; behind
+// it, a backdrop blur (faded out a little later by the mask) keeps text
+// underneath from showing through, whatever the band's colour. The shadow is a
+// blurred gradient behind the page, since a mask would clip a drop-shadow.
+// Touch screens can't hover, so there the preview stays hidden.
+$page-fade: #000 40%, rgba(0, 0, 0, 0.90) 50%, rgba(0, 0, 0, 0.67) 60%, rgba(0, 0, 0, 0.50) 66%, rgba(0, 0, 0, 0.33) 72%, rgba(0, 0, 0, 0.14) 80%, rgba(0, 0, 0, 0.04) 86%, transparent 92%;
+ul.pub-dates > li:has(> .page-preview) { position:relative; }
+// In a card it hangs from the row, just right of the date column (10.5em), not
+// from the date cell: that cell also holds the row's picture, which is placed
+// against the row's right edge.
+table.pubs tr:has(.page-preview) { position:relative; }
+table.pubs .page-preview { left:calc(10.5em + 14px); top:8px; }
+// On a paper's own page the preview drops below the date line instead.
+ul.pub-dates .page-preview { left:0; top:calc(100% + 8px); white-space:normal; }
+.page-preview {
+  position:absolute;
+  left:calc(100% + 14px);
+  top:-6px;
+  width:350px;
+  z-index:5;
+  visibility:hidden;
+  transform:translateY(4px);
+  transition:transform 0.15s ease, visibility 0.15s;
+  pointer-events:none;
+  // Fade the parts, never the box: an ancestor with opacity < 1 is a backdrop
+  // root, so the img's backdrop blur would see nothing behind it until the
+  // fade-in finished, and the blurred fade would pop in late.
+  &::before, &::after, img {
+    opacity:0;
+    transition:opacity 0.15s ease;
+  }
+  // $page-fade is the image's own alpha ramp (smoothstep from 40% to 92% of
+  // its height), so the shadow and outline fade exactly as the page does.
+  &::before, &::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:4px;
+    -webkit-mask-image:linear-gradient($page-fade);
+    mask-image:linear-gradient($page-fade);
+  }
+  &::before {
+    // a mask would clip the blur, so the shadow's own colour follows the fade
+    -webkit-mask-image:none;
+    mask-image:none;
+    background:linear-gradient(rgba(0, 0, 0, 0.160) 40%, rgba(0, 0, 0, 0.144) 50%, rgba(0, 0, 0, 0.107) 60%, rgba(0, 0, 0, 0.080) 66%, rgba(0, 0, 0, 0.053) 72%, rgba(0, 0, 0, 0.022) 80%, rgba(0, 0, 0, 0.006) 86%, rgba(0, 0, 0, 0.000) 92%);
+    filter:blur(8px);
+    transform:translateY(3px);
+  }
+  &::after {
+    z-index:1;
+    box-shadow:inset 0 0 0 0.5px rgba(0, 0, 0, 0.3);
+  }
+  img {
+    position:relative;
+    display:block;
+    width:100%;
+    max-width:none;
+    border-radius:4px;
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+    -webkit-mask-image:linear-gradient(#000 70%, transparent);
+    mask-image:linear-gradient(#000 70%, transparent);
+  }
+}
+a:hover ~ .page-preview, a:focus-visible ~ .page-preview {
+  visibility:visible;
+  transform:none;
+  &::before, &::after, img { opacity:1; }
+}
+.band.cv .page-preview { display:none; }
+@media (hover: none) { .page-preview { display:none; } }
+@media (prefers-reduced-motion: reduce) { .page-preview, .page-preview::before, .page-preview::after, .page-preview img { transition:none; transform:none; } }
+@media screen and (max-width: 480px) {
+  .row-thumb { width:44px; height:44px; }
+  .cv > ul > li:has(.row-thumb) { padding-right:56px; min-height:44px; }
+  .cv > ul > li:has(.row-fill) { padding-right:64px; }
+  .row-thumb.row-fill { width:160px; }
+  // On a phone the text runs across the whole picture, and on the dark band
+  // the flow fields are bright: fade them further before the focal point.
+  .cv > ul.cv-stack > li .row-thumb.row-fill {
+    $fade-x: linear-gradient(to right, transparent 20%, rgba(0, 0, 0, 0.08) 42%, rgba(0, 0, 0, 0.4) 62%, #000 82%);
+    -webkit-mask-image:$fade-x;
+    mask-image:$fade-x;
+  }
+  // In a publication card the picture (in the date cell) drops under the
+  // date, giving the title the full width.
+  // A spare last row takes the slack when the date and picture outrun the
+  // title and authors, so neither is stretched apart.
+  table.pubs tr:has(.row-thumb) {
+    padding-right:0;
+    grid-template-rows:auto auto 1fr;
+    grid-template-areas: "date title" "date authors" "date .";
+  }
+  table.pubs .row-thumb { position:static; display:block; width:56px; height:56px; margin-top:10px; }
+  table.pubs .page-preview { left:calc(7.5em + 14px); }
+}

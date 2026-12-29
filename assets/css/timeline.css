@@ -1,0 +1,157 @@
+/* Talks timeline: a single line snaking down the column, turning at each
+   year. Odd cards draw its left half-loop, even cards its right one. */
+
+.timeline {
+  --line: #CBB89A;   /* warm tan line */
+  --dot: #B3532A;    /* heading brown */
+  --ground: #FBF6E5; /* page background, used to cut a gap round each dot */
+  --w: 3px;          /* line width */
+  margin: 20px auto;
+  padding: 20px;
+}
+
+.card {
+  position: relative;
+}
+
+.card:nth-child(odd) {
+  padding: 0 0 0 15px;
+}
+.card:nth-child(even) {
+  padding: 0 15px 0 0;
+}
+
+/* The line's box covers half the card, over its text, so it must let clicks
+   through to any links there. */
+.card::before {
+  content: "";
+  position: absolute;
+  width: 50%;
+  border: solid var(--line);
+  pointer-events: none;
+}
+
+/* Odd cards: top, left and bottom borders. Offsetting top and bottom by the
+   line width lays this card's horizontal runs exactly over the neighbouring
+   even cards', so the line is continuous. */
+.card:nth-child(odd)::before {
+  left: 0;
+  top: calc(-1 * var(--w));
+  bottom: calc(-1 * var(--w));
+  border-width: var(--w) 0 var(--w) var(--w);
+  border-radius: 50px 0 0 50px;
+}
+
+/* Even cards: top, right and bottom borders. */
+.card:nth-child(even)::before {
+  right: 0;
+  top: 0;
+  bottom: 0;
+  border-width: var(--w) var(--w) var(--w) 0;
+  border-radius: 0 50px 50px 0;
+}
+
+/* The line starts open at the top of the first card... */
+.card:first-child::before {
+  border-top: 0;
+  border-top-left-radius: 0;
+}
+
+/* ...and ends open at the bottom of the last. */
+.card:last-child:nth-child(odd)::before {
+  border-bottom: 0;
+  border-bottom-left-radius: 0;
+}
+.card:last-child:nth-child(even)::before {
+  border-bottom: 0;
+  border-bottom-right-radius: 0;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  padding: 40px 5px 0 5px;
+}
+
+/* Year */
+.title {
+  position: relative;
+  margin-bottom: -6px;
+  color: var(--dot);
+  letter-spacing: 0.04em;
+}
+
+/* Dot on the line: a brown disc with a ring of background colour round it,
+   centred on the line (20px = card padding + info padding to the line's
+   outer edge, less half the line width). */
+.title::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--dot);
+  border-radius: 50%;
+  border: 3px solid var(--ground);
+  transform: translateY(-50%);
+  transition: transform 0.2s ease;
+}
+
+.card:nth-child(odd) > .info > .title::before {
+  left: calc(-20px + var(--w) / 2 - 8px);
+}
+
+.card:nth-child(even) > .info > .title {
+  text-align: right;
+}
+
+.card:nth-child(even) > .info > .title::before {
+  right: calc(-20px + var(--w) / 2 - 8px);
+}
+
+.card:hover > .info > .title::before {
+  transform: translateY(-50%) scale(1.3);
+}
+
+/* Talks under each year */
+.info ul {
+  margin-top: 0;
+}
+
+.info li::marker {
+  color: var(--dot);
+}
+
+.card:nth-child(even) > .info ul {
+  padding-left: 25px;
+}
+
+/* Talks still to come (marked by assets/js/timeline.js from each talk's
+   data-date): a hollow bullet and fainter text, and, for a year whose talks
+   are all to come, a hollow year dot and a dashed line. */
+.info li.upcoming {
+  list-style-type: circle;
+  opacity: 0.7;
+}
+
+.card.upcoming::before {
+  border-style: dashed;
+}
+
+/* A dashed border leaves a stub of its corner join, and a sliver of a dash,
+   at the open start of the line; trimming one line-width plus a pixel off the
+   top starts it on a whole dash. */
+.card.upcoming:first-child::before {
+  clip-path: inset(calc(var(--w) + 1px) 0 0 0);
+}
+
+/* Same box as the filled dot, so it sits on the line: the ring is drawn
+   inside it. */
+.card.upcoming > .info > .title::before {
+  background: var(--ground);
+  box-shadow: inset 0 0 0 2px var(--dot);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title::before { transition: none; }
+}

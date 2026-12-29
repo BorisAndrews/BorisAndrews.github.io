@@ -1,0 +1,17 @@
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.pvd
+*.vtu
+*.csv
+*.synctex(busy)
+!**/CLAUDE.md
+# Local Jekyll build
+_site/
+.jekyll-cache/
+.jekyll-metadata
+vendor/
+.bundle/

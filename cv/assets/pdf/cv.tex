@@ -1,0 +1,77 @@
+\documentclass[12pt,a4paper,roman]{moderncv}
+\usepackage{palatino}
+
+\definecolor{color0}{rgb}{0,0,0} % black -- text
+\definecolor{color1}{rgb}{0.7686274509803922, 0.3058823529411765, 0.3215686274509804} % seabornred -- headers
+\definecolor{color2}{rgb}{0.7,0.7,0.7} % grey -- something else in moderncv (generally grey anyway so we're using it for the footer)
+
+\moderncvstyle{classic}
+
+\usepackage[]{geometry}
+\usepackage{etoolbox}
+\usepackage[utf8]{inputenc}
+\usepackage{tabularx}
+
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+%for social icons
+% \usepackage{fontawesome}
+
+% For margins
+\usepackage{geometry}
+\geometry{scale=0.8}
+
+% moderncv requirements
+\name{}{}
+\title{}
+
+% footer
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\usepackage{datetime2}
+\rfoot{\textcolor{color2}{\fontfamily{qag}\selectfont \textbf{Last updated: \today}}}
+
+\usepackage[unicode, draft=false]{hyperref}
+\definecolor{linkcolour}{rgb}{0.2980392156862745, 0.4470588235294118, 0.6901960784313725}
+\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
+
+\begin{document}
+
+{
+    \fontfamily{qag}\selectfont
+    \begin{tabularx}{\linewidth}{@{} C @{}}
+        \Huge{\textbf{Boris Andrews} CV} \\ [7.5pt]
+        \href{https://scholar.google.co.uk/citations?user=J2ZsQZ0AAAAJ}{\raisebox{-0.05\height}\faGoogle} \ $|$ \ 
+        \href{https://github.com/BorisAndrews/}{\raisebox{-0.05\height}\faGithub} \ $|$ \ 
+        \href{https://orcid.org/0000-0003-1769-3432/}{\raisebox{-0.05\height}\faOrcid} \ $|$ \ 
+        \href{https://www.linkedin.com/in/boris-andrews-966631191/}{\raisebox{-0.05\height}\faLinkedin} \ $|$ \ 
+        \href{mailto:boris.andrews@maths.ox.ac.uk}{\raisebox{-0.05\height}\faEnvelope \ boris.andrews@maths.ox.ac.uk} \\
+        \href{https://borisandrews.github.io/}{\raisebox{-0.05\height}\faGlobe \ borisandrews.github.io}
+    \end{tabularx}
+}
+
+\vspace{5mm}
+
+% \input{components/prizes.tex} % 5
+
+\input{components/employment.tex} % 1
+\input{components/education.tex} % 2
+\input{components/interests.tex} % 3
+\input{components/languages.tex} % 9
+\newpage
+\input{components/papers.tex} % 4
+\newpage
+\input{components/presentations.tex} % 6
+\newpage
+\input{components/supervision.tex} % 7a
+\input{components/teaching.tex} % 7b
+\newpage
+\input{components/minisymposia.tex} % 7c
+\input{components/experience.tex} % 8
+
+% \newpage
+
+% \input{components/references.tex}
+
+\end{document}

@@ -1,0 +1,1 @@
+| {% include publications/hints/onsager.md %} | <span class="au">{% include collaborators/matin/short.md %}</span> |

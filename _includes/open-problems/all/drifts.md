@@ -1,0 +1,1 @@
+| [Preservation of guiding centre drifts through auxiliary variables](/open-problems/#drifts) | {% include stars/4.md %} |

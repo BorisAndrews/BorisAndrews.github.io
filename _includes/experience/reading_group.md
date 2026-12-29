@@ -1,0 +1,1 @@
+- **2025–present** <code>&#124;</code> Organisation of the weekly [finite element methods reading group](/reading-group/) (jointly with {% include collaborators/tom/short.md %} from 2026), *{% include universities/oxford.md %}*

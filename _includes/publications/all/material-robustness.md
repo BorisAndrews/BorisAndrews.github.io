@@ -1,0 +1,1 @@
+| {% include publications/hints/material-robustness.md %} | <span class="au">{% include collaborators/charlie/short.md %}</span><span class="au">{% include collaborators/umberto/short.md %}</span><span class="au">{% include collaborators/kaibo/short.md %}</span> |

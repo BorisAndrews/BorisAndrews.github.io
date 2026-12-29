@@ -1,0 +1,1 @@
+[EMS School on Mathematical Modelling, Numerical Analysis and Scientific Computing](https://ems-masc.cuni.cz/)

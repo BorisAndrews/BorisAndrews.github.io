@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: "en-US" }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title }}</title>
+{% seo title=false %}
+    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
+    {% include head-custom.html %}
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  </head>
+  <body class="blank-page">
+    <section class="blank">
+    <h3 class="back-home">
+      <a href="{{ '/' | relative_url }}"><i class="fa-solid fa-arrow-left-long" aria-hidden="true"></i> Back to home</a>
+    </h3>
+{% include bands.html content=content class=page.band_class start="dark" %}
+    </section>
+  </body>
+</html>

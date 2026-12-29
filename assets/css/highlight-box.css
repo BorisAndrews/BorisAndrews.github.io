@@ -1,0 +1,87 @@
+.highlight-box {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 80%;
+    padding: 20px;
+    color: #FBF6E5;
+    text-align: center;
+    cursor: pointer;
+    margin: 20px auto;
+    border: none;
+    border-radius: 10px;
+    transition: box-shadow 0.15s ease;
+}
+
+.highlight-box:hover {
+    box-shadow: 0 0 0 1px #673018;
+    background-color: #673018;
+}
+
+/* Stripes sit on an oversized layer that slides by one period (20px across
+   135deg stripes = 20*sqrt(2) px horizontally) per cycle while hovered. */
+.highlight-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -30px;
+    right: 0;
+    z-index: -1;
+    background: repeating-linear-gradient(135deg, #B3532A, #B3532A 10px, #9d4925 10px, #9d4925 20px);
+    animation: stripe-slide 1.6s linear infinite paused;
+}
+
+.highlight-box:hover::before {
+    background: repeating-linear-gradient(135deg, #78381C, #78381C 10px, #673018 10px, #673018 20px);
+    animation-play-state: running;
+}
+
+/* A banner with a photo (class with-photo): a square portrait filling the
+   banner's height at its left edge, the text beside it. The photo has a fixed
+   width and the banner a matching minimum height; the photo can't take its
+   width from the banner's height, which the text's wrapping depends on. On
+   phones the photo is a strip across the top. The box's rounded corners clip
+   the photo's outer corners. */
+.highlight-box.with-photo {
+    display: flex;
+    align-items: stretch;
+    min-height: 120px;
+    padding: 0;
+}
+
+/* The hover ring of other banners would frame the photo, so it is left off. */
+.highlight-box.with-photo:hover {
+    box-shadow: none;
+}
+
+.highlight-box.with-photo > div {
+    flex: 1;
+    align-self: center;
+    padding: 12px 20px;
+}
+
+.banner-photo {
+    flex: none;
+    width: 120px;
+    border-right: 1.5px solid #FBF6E5;
+    object-fit: cover;
+    object-position: 50% 30%;
+    display: block;
+}
+
+@media screen and (max-width: 600px) {
+    .highlight-box.with-photo { flex-direction: column; min-height: 0; }
+    /* A fixed shape, not a fixed height, so the same slice of the photo (hair
+       to chin) shows at every width. */
+    .banner-photo { width: 100%; height: auto; aspect-ratio: 9 / 4; object-position: 50% 36%; border-right: 0; border-bottom: 1.5px solid #FBF6E5; }
+    .highlight-box.with-photo > div { padding: 12px 18px 14px; }
+}
+
+@keyframes stripe-slide {
+    to { transform: translateX(28.2843px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .highlight-box::before { animation: none; }
+}

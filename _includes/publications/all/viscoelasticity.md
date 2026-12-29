@@ -1,0 +1,1 @@
+| {% include publications/hints/viscoelasticity.md %} | <span class="au">{% include collaborators/dennis/short.md %}</span><span class="au">{% include collaborators/patrick/short.md %}</span> |
