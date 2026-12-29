@@ -240,7 +240,7 @@ You can find it **[here](/open-problems/)**.
 - <span class="interest-emoji">🐒</span> **MONKEYS** <code>&#124;</code> Just love them
 - <span class="interest-emoji">❓</span> **QUIZZES** <code>&#124;</code> Running / Doing / Losing
 - <span class="interest-emoji">🍫</span> **CHOCOLATE** <code>&#124;</code> Eating / Eating / Eating
-- <span class="interest-emoji">💻</span> **UPDATING THIS WEBSITE** <code>&#124;</code> Case in point
+- <span class="interest-emoji">💻</span> **UPDATING MY WEBSITE** <code>&#124;</code> Case in point
 {: .interests}
 
 <!-- 🍴 **FOOD / COOKING** <code>&#124;</code> Anything East / Southeast Asian -->
