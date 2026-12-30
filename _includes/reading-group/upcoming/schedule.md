@@ -17,7 +17,7 @@
 
 | Week | Date | Topic | Presenter |
 | --- | --- | --- | --- |
-| 1 | 22.JAN | *(TBA...)* | *(TBA...)* |
+| 1 | 22.JAN | The Čech–de Rham complex | {% include collaborators/yue/short.md %} |
 | 2 | 29.JAN | *(TBA...)* | *(TBA...)* |
 | 3 | 05.FEB | *(TBA...)* | *(TBA...)* |
 | 4 | 12.FEB | *(TBA...)* | *(TBA...)* |
