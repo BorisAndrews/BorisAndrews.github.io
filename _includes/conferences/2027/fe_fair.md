@@ -1,1 +1,1 @@
-European Finite Element Fair
+[European Finite Element Fair](https://www.maths.ox.ac.uk/events/conferences/european-finite-element-fair-may-2027)

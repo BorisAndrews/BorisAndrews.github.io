@@ -2,15 +2,23 @@
 title: FETC WORKSHOP
 permalink: /fetc-workshop/
 layout: blank
+band_class: fetc
+mesh_first: 1
 description: "Workshop on Finite Element Tensor Calculus: Discrete Structures and Compatible Discretisations. University of Oxford, 24–28 May 2027."
 ---
 
-# WORKSHOP on FINITE ELEMENT TENSOR CALCULUS
+<link rel="stylesheet" href="{{ '/assets/css/fetc-workshop.css' | relative_url }}">
+
+<!-- own-band -->
+
+# <small>WORKSHOP on</small> FINITE ELEMENT TENSOR CALCULUS
 
 ## DISCRETE STRUCTURES and COMPATIBLE DISCRETISATIONS
 {: .band-keep}
 
 ### 24–28.MAY.2027 ({% include universities/oxford.md %})
+
+<!-- band -->
 
 In May, {% include collaborators/kaibo/short.md %}, {% include collaborators/jiajia/short.md %}, {% include collaborators/puchun/short.md %} and I will be hosting a workshop, here at the {% include universities/oxford.md %}, exploring common structures arising in **finite element exterior and tensor calculus**, **discrete differential geometry**, **differential complexes**, **splines**, **topology** and **geometric PDEs**.
 A central aim is to bring together researchers from different backgrounds and career stages, identify connections between different approaches, and chart new research directions.
@@ -31,6 +39,15 @@ Across these subjects, common questions concern which structures should survive 
 For geometric PDEs, including Yang–Mills and Einstein equations, geometry itself becomes part of the numerical discretization, leading to a form of discrete geometric analysis.
 In evolutionary problems, preserving geometric and topological structures may also be essential for stability and faithful long-time dynamics.
 The workshop will bring together researchers from different backgrounds and career stages to exchange methods, identify common principles, and chart new research directions in FETC, discrete geometric structures and compatible discretizations.
+
+## ORGANISERS
+
+<div class="organisers">
+    <div><a href="/" tabindex="-1"><img src="/assets/img/portrait.jpg" alt="Boris Andrews"></a><p><a href="/">Boris Andrews</a></p></div>
+    <div><a href="https://kaibohu.github.io/" tabindex="-1"><img src="/assets/img/collaborators/kaibo.jpg" alt="Kaibo Hu"></a><p><a href="https://kaibohu.github.io/">Kaibo Hu</a></p></div>
+    <div><a href="https://scholar.google.com/citations?user=LwtzvicAAAAJ" tabindex="-1"><img src="/assets/img/collaborators/jiajia.jpg" alt="Jia Jia Qian"></a><p><a href="https://scholar.google.com/citations?user=LwtzvicAAAAJ">Jia Jia Qian</a></p></div>
+    <div><a href="https://scholar.google.com/citations?user=3KCL30EAAAAJ" tabindex="-1"><img src="/assets/img/collaborators/puchun.jpg" alt="Puchun Zhou"></a><p><a href="https://scholar.google.com/citations?user=3KCL30EAAAAJ">Puchun Zhou</a></p></div>
+</div>
 
 ## EUROPEAN FINITE ELEMENT FAIR
 

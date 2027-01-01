@@ -1,0 +1,76 @@
+/* FETC workshop page: a title band with the Oxford skyline along its foot, and
+   the text in a centred column. Every band has the class `fetc`. */
+section.blank > .fetc {
+    padding-left: max(50px, calc(50% - 385px));
+    padding-right: max(50px, calc(50% - 385px));
+}
+
+section.blank > .back-home {
+    margin-left: max(0px, calc(50% - 435px));
+}
+
+/* The picture is twice as wide as its skyline, which sits in the middle with
+   meshed sky either side. The spires stand at the skyline's ends, clear of the
+   text, so the band's foot only has to clear the low buildings between them
+   (3.5% of the picture's width). In a window too narrow to keep the left-hand
+   spires off the text, the skyline is set against the right edge instead, and
+   they fall outside the window. */
+section.blank > .back-home + .fetc {
+    --picture: max(1800px, 245vw);
+    padding-top: 56px;
+    padding-bottom: calc(0.035 * var(--picture) + 28px);
+    background: #252A2C url("/assets/img/fetc-skyline.svg") calc(100vw - 0.75 * var(--picture)) calc(100% + 1px) / var(--picture) auto no-repeat;
+}
+
+@media screen and (min-width: 1340px) {
+    section.blank > .back-home + .fetc {
+        --picture: min(200vw, 3600px);
+        background-position: center calc(100% + 1px);
+    }
+}
+
+.fetc h1 {
+    margin-bottom: 18px;
+    font-size: clamp(30px, 5vw, 45px);
+    text-wrap: balance;
+}
+
+section.blank > .back-home + .fetc h3 {
+    text-wrap: balance;
+}
+
+.fetc h1 small {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 20px;
+    color: #D9CCB0;
+}
+
+.fetc .organisers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px 20px;
+}
+
+.organisers img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.organisers p {
+    margin: 10px 0 0;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+@media screen and (max-width: 600px) {
+    .fetc .organisers { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media screen and (max-width: 480px) {
+    section.blank > .fetc { padding-left: 15px; padding-right: 15px; }
+    section.blank > .back-home + .fetc { padding-top: 36px; padding-bottom: calc(0.035 * var(--picture) + 38px); }
+}

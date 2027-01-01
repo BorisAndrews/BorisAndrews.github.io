@@ -65,6 +65,7 @@ defaults:
 #
 exclude:
   - CLAUDE.md
+  - Claude/
   - assets/ipynb/CLAUDE.md
   - cv/CLAUDE.md
   - cv/assets/pdf/CLAUDE.md
