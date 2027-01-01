@@ -20,6 +20,12 @@ section.blank > .back-home + .fetc {
     padding-top: 56px;
     padding-bottom: calc(0.035 * var(--picture) + 28px);
     background: #252A2C url("/assets/img/fetc-skyline.svg") calc(100vw - 0.75 * var(--picture)) calc(100% + 1px) / var(--picture) auto no-repeat;
+    /* An outline in the band's own colour, so that the mesh stops short of the letters. */
+    --o: #252A2C;
+    text-shadow:
+        2px 0 var(--o), -2px 0 var(--o), 0 2px var(--o), 0 -2px var(--o),
+        4px 0 var(--o), -4px 0 var(--o), 0 4px var(--o), 0 -4px var(--o),
+        3px 3px var(--o), -3px 3px var(--o), 3px -3px var(--o), -3px -3px var(--o);
 }
 
 @media screen and (min-width: 1340px) {
